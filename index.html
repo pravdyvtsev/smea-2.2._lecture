@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>Тема 2.2. Стратегічний аналіз зовнішнього та внутрішнього середовища підприємництва</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --outline-control: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --tag-bg: #f5e6c4;
+  --error: #b42318;
+  --on-error: #ffffff;
+  --error-bg: #fdeceb;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Fonts with Cyrillic-complete primary faces */
+  --font-headline: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.06em;
+
+  /* 3. Shared tokens from design_foundation */
+  --positive: #2b6e52;
+  --positive-bg: #e7f3ed;
+  --warning: #8c5a00;
+  --warning-bg: #fcf3de;
+  --focus: #1f4e5f;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.35rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: visible;
+  align-items: start;
+}
+.page-grid * { min-width: 0; }
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+/* Sticky Editorial Outline Sidebar (not a header) */
+.lecture-rail {
+  position: sticky;
+  top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+}
+
+.rail-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.rail-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.rail-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  text-decoration: none;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.rail-link:hover {
+  background-color: var(--surface-container-high);
+}
+.rail-link.is-active {
+  background-color: var(--surface-container-low);
+  box-shadow: inset 3px 0 0 var(--primary-container);
+  font-weight: 600;
+}
+
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--outline-variant);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Dossier Header & Section Bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.22rem);
+  line-height: 1.48;
+  color: var(--secondary);
+  margin: 0 0 var(--space-md) 0;
+  max-width: 68ch;
+}
+.prose {
+  max-width: 68ch;
+  margin: 0 0 var(--space-md) 0;
+}
+.prose-list {
+  max-width: 68ch;
+  margin: 0 0 var(--space-md) 0;
+  padding-left: 1.25rem;
+}
+.prose-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Cards & Grids */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.figure-card-compact {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+  color: var(--on-surface);
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-xs);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-grid-equal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.card-wrapper { container-type: inline-size; }
+@container (min-width: 440px) {
+  .adaptive-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+}
+@container (max-width: 439px) {
+  .adaptive-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+/* Tags & Chips */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--tag-bg);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--rounded);
+}
+.tag-positive {
+  background: var(--positive-bg);
+  color: var(--positive);
+}
+.tag-negative {
+  background: var(--error-bg);
+  color: var(--error);
+}
+.tag-neutral {
+  background: var(--surface-container);
+  color: var(--secondary);
+}
+
+/* Buttons & Controls */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--secondary);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--outline-control);
+}
+.btn-secondary:hover {
+  background: var(--surface-container);
+}
+.btn-secondary[aria-pressed="true"],
+.btn-secondary.is-selected {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+}
+.input-control, .select-control {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-control);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+.select-control {
+  padding-right: 2rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+/* Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.briefing-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+  font-size: 0.92rem;
+}
+.briefing-table thead th {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: var(--section-rule);
+  background: var(--surface-container);
+}
+.briefing-table tbody td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+.briefing-table tbody tr:hover {
+  background: var(--background);
+}
+.num-col {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Concentric SVG */
+.env-svg-wrap {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.env-ring {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.env-ring:hover {
+  opacity: 0.92;
+}
+.env-ring.is-selected {
+  stroke-width: 3px;
+}
+
+/* Stepper strip */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.step-tile {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Chart containers */
+.chart-box {
+  position: relative;
+  min-height: 330px;
+  width: 100%;
+}
+
+/* Range sliders */
+.range-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--secondary);
+  min-height: 32px;
+  cursor: pointer;
+}
+
+/* Barriers 2x2 Matrix */
+.matrix-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.matrix-cell {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  text-align: left;
+  cursor: pointer;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.matrix-cell:hover {
+  background: var(--surface-container);
+}
+.matrix-cell.is-active {
+  box-shadow: inset 0 0 0 2px var(--secondary);
+  background: var(--surface-container);
+}
+
+/* SWOT Matrix Grid */
+.swot-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.85fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+.swot-block {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.swot-corner {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.swot-quadrant {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  text-align: left;
+  transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.swot-quadrant:hover {
+  background: var(--surface-container);
+}
+.swot-quadrant.is-active {
+  box-shadow: inset 0 0 0 2px var(--secondary);
+  background: var(--surface-container-low);
+}
+
+/* Feedback banners */
+.feedback-banner {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+  border-left: 4px solid var(--secondary);
+  background: var(--surface-container);
+}
+.feedback-banner.is-ok {
+  border-left-color: var(--positive);
+  background: var(--positive-bg);
+}
+.feedback-banner.is-err {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+}
+
+/* Quiz options */
+.quiz-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.quiz-options {
+  display: grid;
+  gap: var(--space-xs);
+}
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 0.65rem 0.85rem;
+  min-height: 44px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-option:hover {
+  background: var(--surface-container);
+}
+.quiz-option.is-correct {
+  background: var(--positive-bg);
+  box-shadow: inset 0 0 0 1.5px var(--positive);
+}
+.quiz-option.is-wrong {
+  background: var(--error-bg);
+  box-shadow: inset 0 0 0 1.5px var(--error);
+}
+
+/* Collapsible details */
+details.methodology-note {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+}
+details.methodology-note summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--secondary);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md);
+  }
+  .lecture-rail {
+    position: static;
+    order: -1;
+  }
+  .split-grid, .split-grid-equal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-sm);
+  }
+  aside.lecture-rail {
+    display: none;
+  }
+  .matrix-2x2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+  <main class="main-column">
+
+    <!-- OPENING HEADER -->
+    <header id="sec-intro" class="reveal is-visible">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Лекція · Тема 2.2</span>
+          <span class="dossier-meta">Стратегічне управління підприємницькою діяльністю · Бакалавр · 2 акад. год (90 хв)</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-badge">Опрацьовано: 0 / 4 питань</span>
+      </div>
+
+      <h1 class="hero-title">Стратегічний аналіз зовнішнього та внутрішнього середовища підприємництва</h1>
+      <p class="standfirst">
+        Як перетворити фрагментарні сигнали макрооточення, тиск галузевої конкуренції та ресурсний зріз організації на узгоджену матрицю стратегічних рішень.
+      </p>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <a href="#sec-q1" class="figure-card-compact" style="text-decoration:none; color:inherit;">
+          <div class="figure-label"><span class="index-num">01</span> · 20 хв</div>
+          <strong>Сутність і структура середовища</strong>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:0.25rem;">Макро-, мікро-, операційне та внутрішнє середовище; об’єкти аналізу.</div>
+        </a>
+        <a href="#sec-q2" class="figure-card-compact" style="text-decoration:none; color:inherit;">
+          <div class="figure-label"><span class="index-num">02</span> · 25 хв</div>
+          <strong>Аналіз макросередовища</strong>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:0.25rem;">PEST/PESTEL-методологія та розрахунковий профіль впливу.</div>
+        </a>
+        <a href="#sec-q3" class="figure-card-compact" style="text-decoration:none; color:inherit;">
+          <div class="figure-label"><span class="index-num">03</span> · 25 хв</div>
+          <strong>Галузевий і конкурентний аналіз</strong>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:0.25rem;">5 сил М. Портера, бар’єри входу/виходу та ключові фактори успіху (КФУ).</div>
+        </a>
+        <a href="#sec-q4" class="figure-card-compact" style="text-decoration:none; color:inherit;">
+          <div class="figure-label"><span class="index-num">04</span> · 20 хв</div>
+          <strong>Внутрішній зріз і SWOT-матриця</strong>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:0.25rem;">Ресурсно-функціональна діагностика та поля SO, WO, ST, WT.</div>
+        </a>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+          <span class="tag">Наскрізний навчальний кейс</span>
+          <span class="dossier-meta">Модельне підприємство для розрахунків у всіх 4 питаннях</span>
+        </div>
+        <p class="prose" style="margin-bottom:0;">
+          <strong>ТОВ «АгроТехПак»</strong> — українське виробничо-підприємницьке підприємство (м. Вінниця, штат 145 працівників), що виготовляє гофрокартонну та біорозкладну упаковку для харчової промисловості, агроекспортерів та e-commerce. Компанія прагне утримати рентабельність в умовах енергетичної нестабільності та підготуватися до виходу на ринки країн ЄС.
+        </p>
+      </div>
+    </header>
+
+    <!-- QUESTION 1 -->
+    <section id="sec-q1" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Питання 01</span>
+          <span class="dossier-meta">20 хв · Системна архітектура середовища підприємства</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="mark-q1" onclick="toggleQuestionDone('q1')">Позначити як опрацьоване</button>
+      </div>
+
+      <h2 class="section-title">Середовище підприємництва складається з чотирьох концентричних рівнів із різним ступенем керованості</h2>
+      <p class="standfirst">
+        Стратегічне управління спрямоване на підтримання здатності підприємства до довгострокового розвитку: підприємство виступає відкритою соціально-економічною системою, а предметом аналізу є фактори, що визначають його конкурентоспроможність.
+      </p>
+
+      <p class="prose">
+        Мета стратегічного аналізу — виявити <strong>можливості та загрози</strong> зовнішнього оточення у поєднанні з <strong>сильними та слабкими сторонами</strong> самої організації. Об’єктами стратегічного аналізу виступають зовнішнє середовище, внутрішні ресурси й компетенції, конкуренти, господарський портфель — стратегічні господарські підрозділи (<strong>СГП / СОБ</strong>) і стратегічні зони господарювання (<strong>СЗГ</strong>) — а також зацікавлені сторони (стейкхолдери).
+      </p>
+      <p class="prose">
+        На відміну від оперативного менеджменту, стратегічний аналіз враховує чотири системні властивості зовнішнього середовища: <em>взаємопов’язаність факторів</em> (зміна одного чинника запускає ланцюг наслідків), <em>складність</em>, <em>динамічність і рухомість</em> та <em>невизначеність інформації</em>. Саме рівень турбулентності середовища диктує вибір системи управління: від класичного довгострокового планування на засадах екстраполяції та управління за цілями (при нестабільності 1,5–2 бали) до управління на основі передбачення змін (2–3 бали) та <strong>управління за слабкими сигналами</strong> й антикризового сценарного планування в умовах високої турбулентності.
+      </p>
+
+      <!-- Interactive Concentric Environment Map -->
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="env-svg-wrap">
+          <div class="figure-label" style="margin-bottom: var(--space-sm);">Схема 1.1 · Інтерактивна модель взаємодії рівнів середовища (оберіть рівень)</div>
+          <svg viewBox="0 0 460 400" width="100%" role="img" aria-label="Концентрична схема чотирьох рівнів середовища підприємництва">
+            <!-- Outer Macro Ring -->
+            <circle id="ring-macro" class="env-ring" cx="230" cy="200" r="186" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="2" onclick="selectEnvLayer('macro')" />
+            <text x="230" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">4. ЗАГАЛЬНЕ МАКРОСЕРЕДОВИЩЕ (НЕПРЯМИЙ ВПЛИВ)</text>
+
+            <!-- Industry / Micro Ring -->
+            <circle id="ring-industry" class="env-ring" cx="230" cy="200" r="142" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2" onclick="selectEnvLayer('industry')" />
+            <text x="230" y="79" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">3. ГАЛУЗЕВЕ МІКРОСЕРЕДОВИЩЕ (КОНКУРЕНТНЕ)</text>
+
+            <!-- Operational Ring -->
+            <circle id="ring-operational" class="env-ring" cx="230" cy="200" r="98" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="2" onclick="selectEnvLayer('operational')" />
+            <text x="230" y="123" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">2. ОПЕРАЦІЙНЕ (ПРЯМИЙ ВПЛИВ)</text>
+
+            <!-- Internal Core -->
+            <circle id="ring-internal" class="env-ring is-selected" cx="230" cy="200" r="54" fill="var(--primary)" stroke="var(--primary-container)" stroke-width="3" onclick="selectEnvLayer('internal')" />
+            <text x="230" y="196" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-primary)">1. ВНУТРІШНЄ</text>
+            <text x="230" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--primary-container)">(КЕРОВАНЕ)</text>
+
+            <!-- Directional interaction markers -->
+            <line x1="230" y1="350" x2="230" y2="258" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="230" y="368" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Вектор впливу факторів: адаптація — комунікація — прямий контроль</text>
+          </svg>
+          <div class="btn-row" style="margin-top: var(--space-sm); justify-content: center;">
+            <button type="button" class="btn btn-secondary is-selected" id="env-btn-internal" onclick="selectEnvLayer('internal')">1. Внутрішнє</button>
+            <button type="button" class="btn btn-secondary" id="env-btn-operational" onclick="selectEnvLayer('operational')">2. Операційне</button>
+            <button type="button" class="btn btn-secondary" id="env-btn-industry" onclick="selectEnvLayer('industry')">3. Галузеве</button>
+            <button type="button" class="btn btn-secondary" id="env-btn-macro" onclick="selectEnvLayer('macro')">4. Макро</button>
+          </div>
+        </div>
+
+        <div class="figure-card" id="env-inspector" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Analytical Table 1.1 -->
+      <h3 class="subhead">Таблиця 1.1. Порівняльна матриця складових середовища підприємства</h3>
+      <div class="table-scroll figure-card-compact" style="padding:0;">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Складова середовища</th>
+              <th>Характер впливу та керованість</th>
+              <th>Ключові елементи аналізу</th>
+              <th>Методичний інструментарій</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Внутрішнє (кероване)</strong></td>
+              <td>Прямий контроль керівництва; формує внутрішні конкурентні переваги</td>
+              <td>Цілі та завдання, оргструктура, технології, фінансові й кадрові ресурси, культура</td>
+              <td>SWOT-аналіз, оцінка СПП, портфельний аналіз (BCG, McKinsey), аудит КФУ</td>
+            </tr>
+            <tr>
+              <td><strong>2. Операційне (прямого впливу)</strong></td>
+              <td>Щоденна двостороння взаємодія; визначає ефективність поточних операцій</td>
+              <td>Конкретні постачальники сировини, покупці, кредитори, логістичні партнери, профспілки</td>
+              <td>Аналіз договірних умов, оцінка надійності партнерів, бенчмаркінг витрат</td>
+            </tr>
+            <tr>
+              <td><strong>3. Галузеве (мікросередовище)</strong></td>
+              <td>Середовище конкуренції; підприємство впливає через комунікації та позиціонування</td>
+              <td>Існуючі конкуренти, потенційні новачки, товари-замінники, ринкова влада сторін</td>
+              <td>Модель 5 сил М. Портера, аналіз бар’єрів входу/виходу, стратегічні групи</td>
+            </tr>
+            <tr>
+              <td><strong>4. Загальне (макросередовище)</strong></td>
+              <td>Непрямий вплив на всю галузь; підприємство не може змінити фактори, лише адаптується</td>
+              <td>Політичні, економічні, соціокультурні, технологічні, екологічні, правові тренди</td>
+              <td>PEST / PESTEL / TEMPLES, профіль макросередовища, метод сценаріїв, слабкі сигнали</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Classification Task 1 -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+          <span class="tag">Практикум 1.1</span>
+          <span class="dossier-meta">Класифікація подій кейсу ТОВ «АгроТехПак» за рівнями середовища</span>
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Визначте, до якого рівня середовища належить кожен із наведених факторів діяльності ТОВ «АгроТехПак», і перевірте точність діагностики.
+        </p>
+        <div id="task1-list" style="display:grid; gap: var(--space-sm);"></div>
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="checkTask1()">Перевірити класифікацію</button>
+          <button type="button" class="btn btn-secondary" onclick="resetTask1()">Очистити вибір</button>
+        </div>
+        <div id="task1-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- QUESTION 2 -->
+    <section id="sec-q2" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Питання 02</span>
+          <span class="dossier-meta">25 хв · Макросередовище та кількісний PESTEL-профіль</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="mark-q2" onclick="toggleQuestionDone('q2')">Позначити як опрацьоване</button>
+      </div>
+
+      <h2 class="section-title">PESTEL-профіль перетворює якісні макротренди на зважений індекс можливостей та загроз</h2>
+      <p class="standfirst">
+        Базовий PEST-аналіз оцінює чотири класи факторів (Political, Economic, Socio-cultural, Technological), а розширена модифікація PESTEL додає екологічний (Environmental) та правовий (Legal) виміри.
+      </p>
+
+      <p class="prose">
+        У науковій практиці також застосовують модифікації <strong>PEEST</strong>, <strong>TEMPLES</strong> (Technology, Economics, Market, Politics, Laws, Ecology, Society) та інтегральну модель <strong>PEST + M</strong>, яка безпосередньо стикує макроаналіз із п’ятьма силами конкуренції Портера. Щоб аналіз не зводився до простого переліку новин, його виконують у 5 послідовних етапів і завершують побудовою кількісного <strong>Профілю макросередовища підприємства</strong>.
+      </p>
+
+      <!-- 5 Stages of PEST -->
+      <div class="steps-grid" style="margin-bottom: var(--space-lg);">
+        <div class="step-tile">
+          <span class="index-num">ЕТАП 01</span>
+          <strong>Визначення сегмента</strong>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Окреслення ринку та горизонту аналізу.</span>
+        </div>
+        <div class="step-tile">
+          <span class="index-num">ЕТАП 02</span>
+          <strong>Взаємозв’язок трендів</strong>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Пошук ланцюгових причин між P, E, S, T.</span>
+        </div>
+        <div class="step-tile">
+          <span class="index-num">ЕТАП 03</span>
+          <strong>Оцінка відхилень</strong>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Співвіднесення трендів із ризиками фірми.</span>
+        </div>
+        <div class="step-tile">
+          <span class="index-num">ЕТАП 04</span>
+          <strong>Прогноз і бали</strong>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Експертне зважування: вага, сила, знак.</span>
+        </div>
+        <div class="step-tile">
+          <span class="index-num">ЕТАП 05</span>
+          <strong>Стратегічні висновки</strong>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Перенесення топ-факторів до SWOT (O / T).</span>
+        </div>
+      </div>
+
+      <!-- Methodology Card -->
+      <div class="figure-card-compact" style="margin-bottom: var(--space-lg);">
+        <div class="figure-label">Методика розрахунку профілю макросередовища (за табл. 5.3 курсу)</div>
+        <div class="card-grid" style="margin-top: var(--space-xs);">
+          <div>
+            <strong>Вага фактора (<em>A</em><sub>i</sub>)</strong><br>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Значущість для галузі, &Sigma;<em>A</em><sub>i</sub> = 1.00.</span>
+          </div>
+          <div>
+            <strong>Сила впливу (<em>B</em><sub>i</sub>)</strong><br>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">0 — немає; 1 — слабкий; 2 — помірний; 3 — сильний.</span>
+          </div>
+          <div>
+            <strong>Напрямок впливу (<em>C</em><sub>i</sub>)</strong><br>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">+1 бал — можливість (позитив); –1 бал — загроза (негатив).</span>
+          </div>
+          <div>
+            <strong>Зважена оцінка (<em>D</em><sub>i</sub>)</strong><br>
+            <span style="font-size:0.875rem; color:var(--on-surface-variant);">Формула: <em>D</em><sub>i</sub> = <em>A</em><sub>i</sub> &times; <em>B</em><sub>i</sub> &times; <em>C</em><sub>i</sub>. Показує чистий ранг фактора.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive PESTEL Calculator -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="tag">Інтерактивний розрахунок</span>
+            <strong>Профіль макросередовища ТОВ «АгроТехПак» (PESTEL)</strong>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary is-selected" id="pest-preset-base" onclick="applyPestPreset('base')">Базовий (2026)</button>
+            <button type="button" class="btn btn-secondary" id="pest-preset-opt" onclick="applyPestPreset('optimistic')">Поствоєнне зростання</button>
+            <button type="button" class="btn btn-secondary" id="pest-preset-stress" onclick="applyPestPreset('stress')">Стрес-сценарій</button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="card-grid" style="margin-bottom: var(--space-md);">
+          <div class="figure-card-compact">
+            <div class="figure-label">Потенціал можливостей (ΣD+)</div>
+            <div class="figure-value" id="pest-kpi-pos" style="color:var(--positive);">+0.00</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="figure-label">Тиск загроз (ΣD–)</div>
+            <div class="figure-value" id="pest-kpi-neg" style="color:var(--error);">-0.00</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="figure-label">Інтегральний баланс (ΣD)</div>
+            <div class="figure-value" id="pest-kpi-net">0.00</div>
+          </div>
+          <div class="figure-card-compact">
+            <div class="figure-label">Сума ваг (ΣA)</div>
+            <div class="figure-value" id="pest-kpi-weight">1.00</div>
+            <button type="button" class="btn btn-secondary" style="margin-top:0.35rem; min-height:36px; font-size:0.8rem;" onclick="normalizePestWeights()">Нормувати до 1.00</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="briefing-table" id="pest-table">
+            <thead>
+              <tr>
+                <th>Група</th>
+                <th>Фактор макросередовища</th>
+                <th style="width:95px;">Вага Aᵢ</th>
+                <th style="width:125px;">Сила Bᵢ (0–3)</th>
+                <th style="width:110px;">Знак Cᵢ</th>
+                <th class="num-col" style="width:95px;">Оцінка Dᵢ</th>
+              </tr>
+            </thead>
+            <tbody id="pest-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Add custom factor -->
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <div class="figure-label" style="margin-bottom: var(--space-xs);">Додати власний макрофактор до профілю</div>
+          <div class="form-row">
+            <div class="field-group">
+              <label class="field-label" for="new-pest-cat">Група</label>
+              <select id="new-pest-cat" class="select-control">
+                <option value="P">P — Політичний</option>
+                <option value="E">E — Економічний</option>
+                <option value="S">S — Соціальний</option>
+                <option value="T">T — Технологічний</option>
+                <option value="En">En — Екологічний</option>
+                <option value="L">L — Юридичний</option>
+              </select>
+            </div>
+            <div class="field-group" style="grid-column: span 2;">
+              <label class="field-label" for="new-pest-name">Назва тренду / фактора</label>
+              <input id="new-pest-name" class="input-control" type="text" placeholder="Напр.: Подорожчання морської логістики">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-pest-weight">Вага (Aᵢ)</label>
+              <input id="new-pest-weight" class="input-control" type="number" step="0.01" min="0.01" max="0.50" value="0.10">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addCustomPestFactor()">Додати фактор</button>
+          </div>
+          <div id="pest-add-msg" aria-live="polite" style="font-size:0.875rem; margin-top:0.35rem;"></div>
+        </div>
+
+        <div class="chart-box" style="margin-top: var(--space-lg); min-height: 340px;">
+          <canvas id="pestelChart" aria-label="Діаграма профілю макросередовища PESTEL"></canvas>
+        </div>
+      </div>
+
+      <!-- Practical Calculation Task 2 -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+          <span class="tag">Практичне завдання 2.1</span>
+          <span class="dossier-meta">Контроль розрахунку зваженої оцінки</span>
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-sm);">
+          Уявіть, що Національний банк підвищив облікову ставку, що ускладнює залучення кредитів на оновлення ліній гофроагрегатів. Експерти оцінили фактор так: вага <strong>A = 0.14</strong>, сила впливу <strong>B = 3 бали</strong>, напрямок впливу <strong>C = –1</strong>. Обчисліть зважену оцінку <strong>D</strong>.
+        </p>
+        <div class="form-row" style="max-width: 480px;">
+          <div class="field-group">
+            <label class="field-label" for="task2-input">Ваша відповідь D (з урахуванням знака)</label>
+            <input id="task2-input" class="input-control" type="number" step="0.01" placeholder="-0.42">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="checkTask2()">Перевірити розрахунок</button>
+        </div>
+        <div id="task2-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- QUESTION 3 -->
+    <section id="sec-q3" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Питання 03</span>
+          <span class="dossier-meta">25 хв · Конкурентне середовище та галузева привабливість</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="mark-q3" onclick="toggleQuestionDone('q3')">Позначити як опрацьоване</button>
+      </div>
+
+      <h2 class="section-title">П’ять сил Майкла Портера та висота бар’єрів визначають потенційну норму прибутку в галузі</h2>
+      <p class="standfirst">
+        Модель п’яти конкурентних сил пояснює, чому одні галузі здатні стабільно генерувати високу рентабельність, а інші втрачають маржу під тиском цінових війн або впливових постачальників.
+      </p>
+
+      <p class="prose">
+        Головне правило моделі Портера: <strong>вища інтенсивність конкурентної сили означає нижчу привабливість галузі та вищі ризики</strong>, оскільки компанії втрачають здатність вільно підвищувати ціни й утримувати прибуток. Зазвичай у конкретній галузі домінує один вирішальний чинник, навколо якого і будується конкурентна стратегія. Окрему увагу приділяють оцінці <strong>бар’єрів входу</strong> (економія на масштабі, капіталомісткість, доступ до каналів збуту, унікальні технології, державне ліцензування) та <strong>бар’єрів виходу</strong> (спеціалізовані активи, соціальні зобов’язання, високі витрати на ліквідацію потужностей).
+      </p>
+
+      <!-- Interactive Porter 5 Forces + Radar -->
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+            <div class="dossier-bar-left">
+              <span class="tag">Модель 5 сил Портера</span>
+              <strong>Оцінювання галузі (1–5 балів)</strong>
+            </div>
+            <select id="porter-industry-select" class="select-control" aria-label="Оберіть галузевий профіль" onchange="applyPorterPreset(this.value)" style="min-height:38px; font-size:0.85rem;">
+              <option value="packaging">Гофро- та екоупаковка (АгроТехПак)</option>
+              <option value="it">ІТ-аутсорсинг та SaaS</option>
+              <option value="retail">Продуктовий ритейл</option>
+            </select>
+          </div>
+          <div id="porter-controls" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div class="figure-card">
+            <div class="figure-label">Профіль конкурентного тиску</div>
+            <div class="card-grid" style="margin-bottom: var(--space-sm);">
+              <div>
+                <div class="figure-label">Середній тиск</div>
+                <div class="figure-value" id="porter-avg">3.2 / 5</div>
+              </div>
+              <div>
+                <div class="figure-label">Привабливість галузі</div>
+                <div id="porter-attractiveness" style="font-weight:700; color:var(--secondary); font-size:1.1rem; margin-top:0.3rem;">Помірна</div>
+              </div>
+            </div>
+            <div id="porter-dominant" class="feedback-banner" style="margin-top:0; margin-bottom: var(--space-md);"></div>
+            <div class="chart-box" style="min-height: 310px;">
+              <canvas id="porterChart" aria-label="Радарна діаграма п'яти сил Портера"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barriers 2x2 Interactive Matrix -->
+      <h3 class="subhead">Матриця 3.1. Взаємодія бар’єрів входу та виходу у галузі</h3>
+      <div class="split-grid-equal">
+        <div class="matrix-2x2">
+          <button type="button" class="matrix-cell is-active" id="bar-cell-hl" onclick="selectBarrierCell('hl')">
+            <span class="tag tag-positive">Високий вхід · Низький вихід</span>
+            <strong>Високі, стабільні прибутки</strong>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Найкраща позиція: захист від новачків.</span>
+          </button>
+          <button type="button" class="matrix-cell" id="bar-cell-hh" onclick="selectBarrierCell('hh')">
+            <span class="tag">Високий вхід · Високий вихід</span>
+            <strong>Високі, але ризиковані прибутки</strong>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Галузь «АгроТехПак» (дороге обладнання).</span>
+          </button>
+          <button type="button" class="matrix-cell" id="bar-cell-ll" onclick="selectBarrierCell('ll')">
+            <span class="tag tag-neutral">Низький вхід · Низький вихід</span>
+            <strong>Низькі, стабільні прибутки</strong>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Легко увійти й легко змінити бізнес.</span>
+          </button>
+          <button type="button" class="matrix-cell" id="bar-cell-lh" onclick="selectBarrierCell('lh')">
+            <span class="tag tag-negative">Низький вхід · Високий вихід</span>
+            <strong>Низькі та ризиковані прибутки</strong>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">«Пастка галузі» — надлишок гравців.</span>
+          </button>
+        </div>
+        <div class="figure-card" id="barrier-detail" aria-live="polite"></div>
+      </div>
+
+      <!-- Key Success Factors (KFU / CSF) -->
+      <h3 class="subhead">Таблиця 3.2. Аналіз Ключових факторів успіху (КФУ) у галузі упаковки</h3>
+      <p class="prose">
+        <strong>Ключові фактори успіху (КФУ / Critical Success Factors)</strong> — це стратегічні дії, конкурентні можливості та результати діяльності, які кожне підприємство повинно забезпечити для виживання та прибутковості на конкретному ринку. Порівняння компанії з головним конкурентом за КФУ показує реальний розрив конкурентоспроможності.
+      </p>
+      <div class="table-scroll figure-card-compact" style="padding:0;">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Ключовий фактор успіху (КФУ)</th>
+              <th class="num-col">Вага КФУ</th>
+              <th class="num-col">ТОВ «АгроТехПак» (1–10)</th>
+              <th class="num-col">Лідер ринку (1–10)</th>
+              <th class="num-col">Рейтинг нашого підприємства</th>
+              <th class="num-col">Рейтинг лідера</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Екологічна сертифікація (FSC, біорозкладність) та допуск до експорту ЄС</td>
+              <td class="num-col">0.25</td>
+              <td class="num-col">8</td>
+              <td class="num-col">9</td>
+              <td class="num-col">2.00</td>
+              <td class="num-col">2.25</td>
+            </tr>
+            <tr>
+              <td>2. Енергоефективність і собівартість 1000 умовних м² гофрокартону</td>
+              <td class="num-col">0.25</td>
+              <td class="num-col">5</td>
+              <td class="num-col">8</td>
+              <td class="num-col">1.25</td>
+              <td class="num-col">2.00</td>
+            </tr>
+            <tr>
+              <td>3. Гнучкість налаштування ліній під середні та малі індивідуальні тиражі</td>
+              <td class="num-col">0.20</td>
+              <td class="num-col">9</td>
+              <td class="num-col">6</td>
+              <td class="num-col">1.80</td>
+              <td class="num-col">1.20</td>
+            </tr>
+            <tr>
+              <td>4. Наявність власного автопарку та дотримання термінів JIT-доставки</td>
+              <td class="num-col">0.15</td>
+              <td class="num-col">7</td>
+              <td class="num-col">8</td>
+              <td class="num-col">1.05</td>
+              <td class="num-col">1.20</td>
+            </tr>
+            <tr>
+              <td>5. Доступ до дешевої макулатурної та целюлозної сировини</td>
+              <td class="num-col">0.15</td>
+              <td class="num-col">6</td>
+              <td class="num-col">9</td>
+              <td class="num-col">0.90</td>
+              <td class="num-col">1.35</td>
+            </tr>
+            <tr style="background:var(--surface-container); font-weight:700;">
+              <td>Разом зважена конкурентна оцінка</td>
+              <td class="num-col">1.00</td>
+              <td class="num-col">—</td>
+              <td class="num-col">—</td>
+              <td class="num-col">7.00</td>
+              <td class="num-col">8.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Case Dilemma 3 (Smirnova 2017) -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+          <span class="tag">Аналітична дилема 3.1</span>
+          <span class="dossier-meta">Стратегічна релевантність ресурсів (за практикумом К. В. Смірнової)</span>
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-sm);">
+          <strong>Ситуація:</strong> Конкурент націлений виключно на сегмент покупців, які шукають максимально дешеву упаковку (навіть за рахунок спрощеної якості). Чим для такої фірми в поточній ситуації буде наявність наддорогого новітнього обладнання та високооплачуваного вузькоспеціалізованого персоналу?
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="checkDilemma3('strength')">А. Безумовною сильною стороною</button>
+          <button type="button" class="btn btn-secondary" onclick="checkDilemma3('weakness')">Б. Слабкою стороною (невідповідність стратегії)</button>
+          <button type="button" class="btn btn-secondary" onclick="checkDilemma3('neutral')">В. Чинником зовнішнього макросередовища</button>
+        </div>
+        <div id="dilemma3-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- QUESTION 4 -->
+    <section id="sec-q4" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Питання 04</span>
+          <span class="dossier-meta">20 хв · Внутрішнє середовище та інтегральна SWOT-матриця</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="mark-q4" onclick="toggleQuestionDone('q4')">Позначити як опрацьоване</button>
+      </div>
+
+      <h2 class="section-title">Ресурсно-функціональна діагностика виявляє компетенції, а SWOT-матриця перетворює їх на стратегії SO, WO, ST, WT</h2>
+      <p class="standfirst">
+        Внутрішнє середовище оцінюють через призму стратегічного потенціалу підприємства (СПП) та ключових компетенцій за п’ятьма функціональними зрізами, після чого поєднують із зовнішніми трендами у матриці SWOT.
+      </p>
+
+      <p class="prose">
+        У стратегічному менеджменті розрізняють два підходи до <strong>стратегічного потенціалу підприємства (СПП)</strong>: <em>ресурсний</em> (сукупність ресурсів і можливостей) та <em>цільовий</em> (здатність організації досягати довгострокових стратегічних цілей на основі наявних ресурсів). Унікальне поєднання навичок і технологій, що дозволяє вирішувати нетипові для конкурентів завдання, утворює <strong>ключові компетенції</strong>. Згідно з функціональним підходом, діагностика СПП охоплює 5 сфер: виробництво (операції), маркетинг, фінанси, управління персоналом та загальне управління.
+      </p>
+
+      <!-- Interactive Internal Resource-Functional Profiler -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="tag">Діагностика СПП</span>
+            <strong>Ресурсно-функціональний зріз ТОВ «АгроТехПак»</strong>
+          </div>
+          <div class="figure-label" style="margin:0;">Індекс СПП: <span id="internal-spp-score" style="color:var(--secondary); font-weight:700;">3.46 / 5.00</span></div>
+        </div>
+        <p class="prose" style="font-size:0.92rem; margin-bottom: var(--space-md);">
+          Оцініть рівень розвитку кожної функціональної сфери (<em>p</em><sub>i</sub> від 1 до 5) та її вплив на стратегію (<em>c</em><sub>i</sub> від 1 до 5). Сфери з рівнем &ge; 3.5 автоматично фіксуються як <strong>Сильні сторони (S)</strong>, а нижче 3.5 — як <strong>Слабкі сторони (W)</strong>.
+        </p>
+        <div id="internal-sliders" style="display:grid; gap: var(--space-md);"></div>
+      </div>
+
+      <!-- Interactive SWOT Matrix -->
+      <h3 class="subhead">Матриця 4.1. Наскрізний SWOT-аналіз для ТОВ «АгроТехПак»</h3>
+      <p class="prose">
+        Матриця SWOT будує ланцюгові зв’язки на перетині внутрішніх та зовнішніх чинників. Зовнішні блоки <strong>Можливості (O)</strong> та <strong>Загрози (T)</strong> автоматично синхронізуються з вашим розрахунком PESTEL у Питанні 2 та конкурентними ризиками з Питання 3. Оберіть будь-який із чотирьох квадрантів, щоб переглянути обґрунтовані стратегічні ініціативи.
+      </p>
+
+      <div class="swot-grid">
+        <!-- Row 1 Header -->
+        <div class="swot-corner">
+          <div style="font-family:var(--font-label); font-size:0.75rem; text-transform:uppercase; color:var(--primary-container);">Матриця SWOT</div>
+          <strong style="font-size:1.1rem; margin-top:0.25rem;">Перетин внутрішнього та зовнішнього середовищ</strong>
+        </div>
+        <div class="swot-block">
+          <div class="tag tag-positive" style="margin-bottom:0.4rem;">Можливості (O) · Із PESTEL та ринку</div>
+          <ul id="swot-list-o" style="margin:0; padding-left:1.1rem; font-size:0.875rem;"></ul>
+        </div>
+        <div class="swot-block">
+          <div class="tag tag-negative" style="margin-bottom:0.4rem;">Загрози (T) · Із PESTEL та 5 сил Портера</div>
+          <ul id="swot-list-t" style="margin:0; padding-left:1.1rem; font-size:0.875rem;"></ul>
+        </div>
+
+        <!-- Row 2: Strengths -->
+        <div class="swot-block">
+          <div class="tag tag-positive" style="margin-bottom:0.4rem;">Сильні сторони (S) · Внутрішні</div>
+          <ul id="swot-list-s" style="margin:0; padding-left:1.1rem; font-size:0.875rem;"></ul>
+        </div>
+        <button type="button" class="swot-quadrant is-active" id="swot-q-so" onclick="selectSwotQuadrant('SO')">
+          <div class="tag tag-positive">SO (СІМ — Сила і Можливості)</div>
+          <strong style="display:block; margin-top:0.4rem;">Стратегії наступу та зростання</strong>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:0.35rem 0 0 0;">
+            Використання конкурентних переваг для експансії на перспективні сегменти.
+          </p>
+        </button>
+        <button type="button" class="swot-quadrant" id="swot-q-st" onclick="selectSwotQuadrant('ST')">
+          <div class="tag">ST (СІЗ — Сила і Загрози)</div>
+          <strong style="display:block; margin-top:0.4rem;">Стратегії активного захисту</strong>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:0.35rem 0 0 0;">
+            Нейтралізація зовнішніх ризиків завдяки сильним сторонам фірми.
+          </p>
+        </button>
+
+        <!-- Row 3: Weaknesses -->
+        <div class="swot-block">
+          <div class="tag tag-negative" style="margin-bottom:0.4rem;">Слабкі сторони (W) · Внутрішні</div>
+          <ul id="swot-list-w" style="margin:0; padding-left:1.1rem; font-size:0.875rem;"></ul>
+        </div>
+        <button type="button" class="swot-quadrant" id="swot-q-wo" onclick="selectSwotQuadrant('WO')">
+          <div class="tag tag-neutral">WO (СЛМ — Слабкість і Можливості)</div>
+          <strong style="display:block; margin-top:0.4rem;">Стратегії внутрішнього розвитку</strong>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:0.35rem 0 0 0;">
+            Подолання внутрішніх обмежень за рахунок сприятливих ринкових умов.
+          </p>
+        </button>
+        <button type="button" class="swot-quadrant" id="swot-q-wt" onclick="selectSwotQuadrant('WT')">
+          <div class="tag tag-negative">WT (СЛЗ — Слабкість і Загрози)</div>
+          <strong style="display:block; margin-top:0.4rem;">Оборонні стратегії виживання</strong>
+          <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:0.35rem 0 0 0;">
+            Мінімізація втрат, реструктуризація витрат та уникнення критичних зон.
+          </p>
+        </button>
+      </div>
+
+      <!-- Quadrant Details & Custom Pair Builder -->
+      <div class="figure-card" style="margin-top: var(--space-md);" id="swot-detail-panel" aria-live="polite"></div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+          <span class="tag">Практикум 4.1</span>
+          <span class="dossier-meta">Сконструюйте власне парне стратегічне рішення у SWOT-матриці</span>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="swot-pick-int">Внутрішній фактор (S або W)</label>
+            <select id="swot-pick-int" class="select-control" onchange="updateSwotBuilderPreview()"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="swot-pick-ext">Зовнішній фактор (O або T)</label>
+            <select id="swot-pick-ext" class="select-control" onchange="updateSwotBuilderPreview()"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="swot-pick-quad">Отриманий квадрант</label>
+            <input id="swot-pick-quad" class="input-control" type="text" readonly value="SO (СІМ)">
+          </div>
+        </div>
+        <div class="field-group" style="margin-top: var(--space-sm);">
+          <label class="field-label" for="swot-custom-action">Формулювання стратегічного заходу для ТОВ «АгроТехПак»</label>
+          <input id="swot-custom-action" class="input-control" type="text" placeholder="Напр.: Залучити грантове фінансування ЄС для модернізації системи рекуперації тепла...">
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="saveCustomSwotStrategy()">Додати до портфеля рішень</button>
+          <button type="button" class="btn btn-secondary" onclick="exportLectureReport()">Експортувати звіт кейсу (.txt)</button>
+        </div>
+        <div id="swot-custom-list" style="margin-top: var(--space-sm);"></div>
+      </div>
+    </section>
+
+    <!-- SELF-CHECK QUIZ & SEMINAR PREP -->
+    <section id="sec-quiz" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Самоперевірка</span>
+          <span class="dossier-meta">Підсумковий контроль знань за темою 2.2 · 8 запитань</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-badge">Результат: 0 / 8</span>
+      </div>
+
+      <h2 class="section-title">Перевірте засвоєння методів стратегічного аналізу</h2>
+      <p class="standfirst">
+        Оберіть правильний варіант у кожному запитанні, щоб отримати миттєве пояснення. Усі відповіді зберігаються автоматично.
+      </p>
+
+      <div id="quiz-container" style="display:grid; gap: var(--space-md);"></div>
+
+      <div class="btn-row" style="margin-top: var(--space-md);">
+        <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">Скинути прогрес лекції та тесту</button>
+      </div>
+
+      <!-- Seminar Questions -->
+      <details class="methodology-note" style="margin-top: var(--space-xl);">
+        <summary>Запитання для самопідготовки до практичного заняття та модульного контролю</summary>
+        <ol class="prose-list" style="margin-top: var(--space-sm); margin-bottom:0;">
+          <li>Чим відрізняється проміжне мікросередовище (галузь) від загального макросередовища за ступенем впливу підприємства?</li>
+          <li>Які етапи охоплює PESTEL-аналіз і як розраховується інтегральна зважена оцінка <em>D</em><sub>i</sub> у профілі макросередовища?</li>
+          <li>Поясніть економічний зміст матриці «Бар’єри входу × Бар’єри виходу» на прикладі виробничих та сервісних галузей.</li>
+          <li>Як пов’язані ключові фактори успіху (КФУ) галузі з формуванням ключових компетенцій підприємства?</li>
+          <li>У чому відмінність між ресурсним та цільовим підходами до розуміння стратегічного потенціалу підприємства (СПП)?</li>
+          <li>Наведіть приклади формулювання парних стратегій для квадрантів SO (СІМ), WO (СЛМ), ST (СІЗ) та WT (СЛЗ) на прикладі реального українського підприємства.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+      <strong>Методичні джерела лекційного курсу:</strong> Тарасенко С. І. <em>Стратегічне управління: конспект лекцій</em> (2026); Ковальчук К. Ф. та ін. <em>Стратегічне управління: навчальний посібник</em> (2018); Смірнова К. В. <em>Стратегічний менеджмент: методичні вказівки</em> (2017). Модельне підприємство ТОВ «АгроТехПак» використано як наскрізний навчальний кейс для ілюстрації методик розрахунку.
+    </footer>
+
+  </main>
+
+  <!-- RIGHT STICKY LECTURE OUTLINE RAIL -->
+  <aside class="lecture-rail" aria-label="Навігація лекцією">
+    <div class="aside-box">
+      <div class="rail-title">Структура пари (90 хв)</div>
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+        <span>Прогрес вивчення</span>
+        <strong id="rail-progress-text">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="rail-progress-bar"></div>
+      </div>
+      <ul class="rail-nav" style="margin-top: var(--space-md);">
+        <li><a class="rail-link" href="#sec-q1" data-sec="sec-q1"><span class="index-num">01</span><span>Сутність та рівні середовища (20 хв)</span></a></li>
+        <li><a class="rail-link" href="#sec-q2" data-sec="sec-q2"><span class="index-num">02</span><span>PESTEL і профіль макрооточення (25 хв)</span></a></li>
+        <li><a class="rail-link" href="#sec-q3" data-sec="sec-q3"><span class="index-num">03</span><span>5 сил Портера, бар’єри та КФУ (25 хв)</span></a></li>
+        <li><a class="rail-link" href="#sec-q4" data-sec="sec-q4"><span class="index-num">04</span><span>Внутрішній зріз і SWOT-матриця (20 хв)</span></a></li>
+        <li><a class="rail-link" href="#sec-quiz" data-sec="sec-quiz"><span class="index-num">05</span><span>Самоперевірка (8 тестів)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="figure-card-compact">
+      <div class="rail-title">Живий індикатор кейсу</div>
+      <div style="display:grid; gap: var(--space-xs); font-size:0.85rem;">
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--on-surface-variant);">Баланс PESTEL:</span>
+          <strong id="rail-pest-net" style="font-family:var(--font-label);">0.00</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--on-surface-variant);">Тиск 5 сил:</span>
+          <strong id="rail-porter-avg" style="font-family:var(--font-label);">3.2 / 5</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--on-surface-variant);">Індекс СПП:</span>
+          <strong id="rail-spp-score" style="font-family:var(--font-label);">3.46 / 5</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--on-surface-variant);">Тест пройдено:</span>
+          <strong id="rail-quiz-score" style="font-family:var(--font-label);">0 / 8</strong>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<api-shim></api-shim>
+<script>
+// === DATA DEFINITIONS (Backtick literals for Ukrainian apostrophe safety) ===
+const ENV_LAYERS = {
+  internal: {
+    badge: `Рівень 1 · Повний контроль керівництва`,
+    title: `Внутрішнє середовище (кероване)`,
+    desc: `Сукупність елементів усередині організації, що знаходяться під безпосереднім управлінням менеджменту та формують здатність компанії створювати цінність.`,
+    elements: [
+      `Стратегічні цілі та місія підприємства`,
+      `Організаційна структура та розподіл повноважень`,
+      `Виробничі технології, обладнання, ІТ-інфраструктура`,
+      `Фінансові, матеріальні та людські ресурси, корпоративна культура`
+    ],
+    caseExample: `Для ТОВ «АгроТехПак» це: 2 автоматизовані лінії гофроагрегатів, команда конструкторів упаковки (12 інженерів), фінансова ліквідність та система контролю якості ISO 9001.`,
+    tools: `Оцінка стратегічного потенціалу (СПП), функціональний аудит, портфельний аналіз (BCG, McKinsey), визначення ключових компетенцій.`
+  },
+  operational: {
+    badge: `Рівень 2 · Щоденна двостороння взаємодія`,
+    title: `Операційне середовище (прямого впливу)`,
+    desc: `Контрагенти та контактні аудиторії, з якими підприємство безпосередньо взаємодіє щодня в ході операційної діяльності.`,
+    elements: [
+      `Постачальники макулатури, целюлози, клеїв та електроенергії`,
+      `Покупці та замовники (агрохолдинги, харчові комбінати, інтернет-магазини)`,
+      `Комерційні банки, лізингові компанії, інвестори`,
+      `Логістичні партнери, посередники, місцеві органи та профспілки`
+    ],
+    caseExample: `Для ТОВ «АгроТехПак» це: 3 ключові картонні комбінати-постачальники, контракти з 42 харчовими підприємствами, кредитна лінія в банку на обіговий капітал.`,
+    tools: `Аудит надійності постачальників, ABC/XYZ-аналіз клієнтської бази, переговорна оцінка умов кредитування.`
+  },
+  industry: {
+    badge: `Рівень 3 · Конкурентний тиск та комунікація`,
+    title: `Галузеве середовище (проміжне мікросередовище)`,
+    desc: `Сукупність ринкових сил конкретної галузі або стратегічної зони господарювання (СЗГ), на які компанія може впливати через позиціонування та комунікації.`,
+    elements: [
+      `Інтенсивність суперництва між діючими виробниками тари`,
+      `Загроза появи нових інвесторів у регіоні`,
+      `Конкуренція з боку замінників (пластикові контейнери, стрейч-плівка)`,
+      `Структурна ринкова влада постачальників сировини і мережевих покупців`
+    ],
+    caseExample: `Галузь упаковки в Україні характеризується середнім рівнем концентрації, високою чутливістю до ціни в масовому сегменті та переходом великих експортерів на екотару.`,
+    tools: `Модель 5 сил М. Портера, аналіз бар’єрів входу/виходу, карта стратегічних груп конкурентів, бенчмаркінг, оцінка КФУ.`
+  },
+  macro: {
+    badge: `Рівень 4 · Непрямий вплив та адаптація`,
+    title: `Загальне середовище (макросередовище)`,
+    desc: `Глобальні та національні чинники непрямої дії, які формують довгострокову прибутковість усіх підприємств. Компанія не може їх змінити, а повинна вчасно адаптуватися.`,
+    elements: [
+      `Політичні (воєнні ризики, євроінтеграція, експортні квоти, податкова політика)`,
+      `Економічні (інфляція, курс валют, вартість енергоносіїв, облікова ставка)`,
+      `Соціально-культурні (екосвідомість, демографія, міграція кадрів)`,
+      `Технологічні, екологічні та юридичні (стандарти ЄС, автоматизація)`
+    ],
+    caseExample: `Зростання тарифів на електроенергію, дефіцит кваліфікованих операторів верстатів через міграцію та директиви ЄС щодо обмеження одноразового пластику.`,
+    tools: `PEST / PESTEL / TEMPLES-аналіз, профіль макросередовища, сценарне планування, моніторинг слабких сигналів.`
+  }
+};
+
+const TASK1_ITEMS = [
+  { id: `t1`, text: `Запровадження в ЄС нових екологічних регламентів щодо обмеження пластикової тари`, answer: `macro`, explain: `Загальнодержавні та міжнародні правові/екологічні норми є макросередовищем (PESTEL), підприємство не може їх скасувати, лише адаптуватися.` },
+  { id: `t2`, text: `Низька пропускна здатність власного складу готової продукції на заводі у Вінниці`, answer: `internal`, explain: `Складська інфраструктура перебуває під прямим контролем керівництва компанії — це внутрішнє кероване середовище.` },
+  { id: `t3`, text: `Поява на ринку дешевших пластикових лотків-замінників для ягідного експорту`, answer: `industry`, explain: `Загроза товарів-замінників (субститутів) — одна з п’яти конкурентних сил галузевого мікросередовища за М. Портером.` },
+  { id: `t4`, text: `Затримка відвантаження рулонного картону конкретним постачальником за чинним договором`, answer: `operational`, explain: `Безпосередній постачальник, з яким фірма щоденно координує поставки, належить до операційного середовища прямого впливу.` },
+  { id: `t5`, text: `Рішення команди конструкторів про впровадження ERP-модуля розкрою картону`, answer: `internal`, explain: `Внутрішні бізнес-процеси, ІТ-рішення та кваліфікація персоналу належать до внутрішнього середовища.` },
+  { id: `t6`, text: `Зростання інфляції та девальвація національної валюти в економіці країни`, answer: `macro`, explain: `Макроекономічні показники (інфляція, курс валют) формують загальне макросередовище непрямого впливу.` }
+];
+
+const PEST_PRESETS = {
+  base: [
+    { id: `p1`, cat: `En`, name: `Європейський тренд відмови від пластику та попит на біоупаковку`, weight: 0.16, strength: 3, dir: 1 },
+    { id: `p2`, cat: `P`, name: `Спрощення митних процедур і програми підтримки експорту в ЄС`, weight: 0.12, strength: 2, dir: 1 },
+    { id: `p3`, cat: `S`, name: `Зростання частки e-commerce та замовлень з доставкою поштою`, weight: 0.13, strength: 3, dir: 1 },
+    { id: `p4`, cat: `T`, name: `Доступність енергоефективних цифрових ліній флексодруку`, weight: 0.10, strength: 2, dir: 1 },
+    { id: `p5`, cat: `E`, name: `Підвищення тарифів на електроенергію та нестабільність енергомережі`, weight: 0.17, strength: 3, dir: -1 },
+    { id: `p6`, cat: `E`, name: `Інфляційний тиск та зростання вартості імпортних барвників/клеїв`, weight: 0.13, strength: 2, dir: -1 },
+    { id: `p7`, cat: `S`, name: `Демографічний дефіцит інженерно-технічних кадрів у регіоні`, weight: 0.11, strength: 2, dir: -1 },
+    { id: `p8`, cat: `L`, name: `Посилення вимог сертифікації та екологічного декларування продукції`, weight: 0.08, strength: 1, dir: -1 }
+  ],
+  optimistic: [
+    { id: `p1`, cat: `En`, name: `Європейський тренд відмови від пластику та попит на біоупаковку`, weight: 0.18, strength: 3, dir: 1 },
+    { id: `p2`, cat: `P`, name: `Гранти відбудови та державне страхування експортних кредитів`, weight: 0.15, strength: 3, dir: 1 },
+    { id: `p3`, cat: `S`, name: `Бум e-commerce та повернення споживчого попиту всередині країни`, weight: 0.14, strength: 3, dir: 1 },
+    { id: `p4`, cat: `T`, name: `Здешевлення сонячних СЕС та накопичувачів енергії для заводів`, weight: 0.12, strength: 3, dir: 1 },
+    { id: `p5`, cat: `E`, name: `Помірні тарифи на електроенергію та стабілізація логістики`, weight: 0.13, strength: 1, dir: -1 },
+    { id: `p6`, cat: `E`, name: `Помірне коливання валютного курсу (прогнозований коридор)`, weight: 0.11, strength: 1, dir: -1 },
+    { id: `p7`, cat: `S`, name: `Поступове повернення фахівців та дуальна підготовка кадрів`, weight: 0.09, strength: 1, dir: -1 },
+    { id: `p8`, cat: `L`, name: `Гармонізація технічних регламентів України зі стандартами ЄС`, weight: 0.08, strength: 2, dir: 1 }
+  ],
+  stress: [
+    { id: `p1`, cat: `En`, name: `Європейський тренд відмови від пластику (необхідність швидкого переходу)`, weight: 0.12, strength: 2, dir: 1 },
+    { id: `p2`, cat: `P`, name: `Тривалі воєнні та логістичні обмеження на кордонах`, weight: 0.16, strength: 3, dir: -1 },
+    { id: `p3`, cat: `S`, name: `Стиснення купівельної спроможності домогосподарств`, weight: 0.12, strength: 2, dir: -1 },
+    { id: `p4`, cat: `T`, name: `Потреба у терміновій заміні енергоємних агрегатів`, weight: 0.10, strength: 2, dir: -1 },
+    { id: `p5`, cat: `E`, name: `Гострий дефіцит електроенергії та робота на дизель-генерації`, weight: 0.20, strength: 3, dir: -1 },
+    { id: `p6`, cat: `E`, name: `Висока інфляція та подорожчання кредитних ресурсів`, weight: 0.14, strength: 3, dir: -1 },
+    { id: `p7`, cat: `S`, name: `Критичний брак виробничого персоналу та операторів`, weight: 0.10, strength: 3, dir: -1 },
+    { id: `p8`, cat: `L`, name: `Штрафні санкції за порушення строків екозвітності`, weight: 0.06, strength: 2, dir: -1 }
+  ]
+};
+
+const PORTER_PRESETS = {
+  packaging: [
+    { id: `f1`, name: `1. Суперництво між існуючими конкурентами`, score: 4, note: `Багато регіональних виробників гофротари, низька диференціація стандартних коробок, помірні бар’єри виходу.` },
+    { id: `f2`, name: `2. Загроза появи нових гравців`, score: 2, note: `Високі капіталовкладення у сучасний гофроагрегат (від 2–3 млн €) стримують вхід новачків.` },
+    { id: `f3`, name: `3. Загроза товарів-замінників (субститутів)`, score: 3, note: `Пластикова тара та стрейч-плівка дешевші в окремих сегментах, але програють за екологічністю.` },
+    { id: `f4`, name: `4. Ринкова влада постачальників`, score: 4, note: `Висока концентрація великих картонно-паперових комбінатів і дефіцит якісної макулатури.` },
+    { id: `f5`, name: `5. Ринкова влада покупців (клієнтів)`, score: 3, note: `Великі агрохолдинги та ритейл-мережі диктують ціну, але дрібний e-commerce чутливий до сервісу.` }
+  ],
+  it: [
+    { id: `f1`, name: `1. Суперництво між існуючими конкурентами`, score: 4, note: `Глобальна конкуренція за контракти, висока швидкість копіювання рішень.` },
+    { id: `f2`, name: `2. Загроза появи нових гравців`, score: 4, note: `Низький поріг входу для малих команд без значних основних фондів.` },
+    { id: `f3`, name: `3. Загроза товарів-замінників (субститутів)`, score: 3, note: `No-code платформи та ШІ-інструменти автоматизації заміщують базову розробку.` },
+    { id: `f4`, name: `4. Ринкова влада постачальників`, score: 3, note: `Залежність від вузькоспеціалізованих інженерів та хмарних провайдерів.` },
+    { id: `f5`, name: `5. Ринкова влада покупців (клієнтів)`, score: 4, note: `Західні замовники легко порівнюють ставки та можуть змінити підрядника.` }
+  ],
+  retail: [
+    { id: `f1`, name: `1. Суперництво між існуючими конкурентами`, score: 5, note: `Жорстка цінова та промо-конкуренція мереж за трафік покупців.` },
+    { id: `f2`, name: `2. Загроза появи нових гравців`, score: 2, note: `Логістичні хаби та ефект масштабу закупівель формують високі бар’єри входу.` },
+    { id: `f3`, name: `3. Загроза товарів-замінників (субститутів)`, score: 3, note: `Розвиток сервісів доставки готової їжі, dark stores та фермерських ринків.` },
+    { id: `f4`, name: `4. Ринкова влада постачальників`, score: 2, note: `Великі мережі диктують умови дрібним локальним виробникам.` },
+    { id: `f5`, name: `5. Ринкова влада покупців (клієнтів)`, score: 4, note: `Нульові витрати переключення для споживача та висока чутливість до ціни.` }
+  ]
+};
+
+const BARRIER_CELLS = {
+  hl: {
+    title: `Високі бар’єри входу + Низькі бар’єри виходу`,
+    status: `Найвища галузева привабливість`,
+    text: `Нові конкуренти не можуть легко увійти в галузь через патенти, ліцензії або капітал, але чинні гравці за потреби легко реструктуризують активи. Приклад: спеціалізована фармацевтика або ліцензовані фінтех-рішення.`
+  },
+  hh: {
+    title: `Високі бар’єри входу + Високі бар’єри виходу`,
+    status: `Високі, але ризиковані прибутки (Кейс ТОВ «АгроТехПак»)`,
+    text: `Сучасна гофроупаковка вимагає значних інвестицій у важкі лінії, що стримує новачків. Проте у кризу вузькоспеціалізоване обладнання неможливо швидко продати без втрат, тому компанії змушені боротися за частку ринку навіть за зниженої маржі.`
+  },
+  ll: {
+    title: `Низькі бар’єри входу + Низькі бар’єри виходу`,
+    status: `Низькі, але стабільні прибутки`,
+    text: `Типово для малого локального сервісу, кав’ярень, базової торгівлі. Конкуренція висока, прибутковість обмежена, але вихід із ринку не спричиняє катастрофічних списань капіталу.`
+  },
+  lh: {
+    title: `Низькі бар’єри входу + Високі бар’єри виходу`,
+    status: `Найгірший сценарій («пастка галузі»)`,
+    text: `У періоди підйому на ринок масово заходять новачки, а під час спаду ніхто не може піти через соціальні чи технологічні зобов’язання. Виникають хронічні цінові війни та збитковість.`
+  }
+};
+
+const INTERNAL_SPHERES = [
+  { id: `s_prod`, name: `Виробництво та операції (гнучкість ліній, але висока енергоємність)`, p: 3.4, c: 5 },
+  { id: `s_mkt`, name: `Маркетинг і B2B-продажі (сильне конструкторське бюро, слабкий експортний бренд)`, p: 3.8, c: 4 },
+  { id: `s_fin`, name: `Фінанси та економіка (стабільна ліквідність, обмежений власний інвесткапітал)`, p: 3.1, c: 4 },
+  { id: `s_hr`, name: `Управління персоналом (досвідчені технологи, дефіцит молодих операторів)`, p: 3.3, c: 3 },
+  { id: `s_mgmt`, name: `Загальне управління та культура (швидкість прийняття рішень, сертифікація ISO/FSC)`, p: 4.1, c: 4 }
+];
+
+const SWOT_QUADRANTS = {
+  SO: {
+    title: `Квадрант SO (СІМ — Сила і Можливості): Стратегії наступу`,
+    summary: `Максимально задіяти внутрішні компетенції ТОВ «АгроТехПак» для захоплення нових ринкових можливостей.`,
+    actions: [
+      `Використати сертифікацію FSC/ISO та власне конструкторське бюро (S) для виходу в сегмент біорозкладної упаковки для українських агроекспортерів до ЄС (O).`,
+      `Масштабувати швидке переналагодження ліній під індивідуальні партії (S) для зростаючого ринку середнього та малого e-commerce (O).`
+    ]
+  },
+  WO: {
+    title: `Квадрант WO (СЛМ — Слабкість і Можливості): Стратегії внутрішнього розвитку`,
+    summary: `Використати зовнішні ринкові та державні/грантові можливості, щоб ліквідувати власні вузькі місця.`,
+    actions: [
+      `Залучити європейські програми енергомодернізації та «зелені» кредити (O) для встановлення дахової СЕС та зменшення енергоємності виробництва (W).`,
+      `Створити програму дуального навчання спільно з місцевими коледжами (O) для подолання дефіциту молодих операторів (W).`
+    ]
+  },
+  ST: {
+    title: `Квадрант ST (СІЗ — Сила і Загрози): Стратегії активного захисту`,
+    summary: `Застосувати сильні сторони компанії як щит проти загроз макросередовища та тиску конкурентів.`,
+    actions: [
+      `За рахунок унікальної інженерної розробки складної гофротари (S) піти від прямої цінової конкуренції та тиску пластикових замінників (T).`,
+      `Використати стійку репутацію та стабільні контракти (S) для укладення довгострокових форвардних угод із картонними комбінатами проти диктату цін постачальників (T).`
+    ]
+  },
+  WT: {
+    title: `Квадрант WT (СЛЗ — Слабкість і Загрози): Оборонні стратегії`,
+    summary: `Мінімізувати вразливість у точках, де внутрішні слабкості накладаються на зовнішні загрози.`,
+    actions: [
+      `Скоротити або передати на аутсорсинг низькомаржинальні стандартні позиції (W), які найбільше потерпають від інфляції та цінового демпінгу (T).`,
+      `Впровадити жорсткий фінансовий моніторинг витрат електроенергії та сформувати резервний план роботи на випадок блекаутів (W + T).`
+    ]
+  }
+};
+
+const QUIZ_QUESTIONS = [
+  {
+    q: `1. Яка складова середовища підприємства характеризується тим, що підприємство НЕ може змінити її фактори, а змушене до них адаптуватися?`,
+    opts: [
+      `Внутрішнє кероване середовище`,
+      `Операційне середовище прямого впливу`,
+      `Загальне макросередовище`,
+      `Внутрішні бізнес-процеси`
+    ],
+    correct: 2,
+    explain: `Макросередовище (PESTEL-фактори: політика, економіка, інфляція, закони) діє непрямо на всю галузь, і окреме підприємство не може керувати ним, лише адаптуватися.`
+  },
+  {
+    q: `2. За якої величини нестабільності зовнішнього середовища (за матеріалами курсу) доцільно застосовувати управління на основі передбачення змін?`,
+    opts: [
+      `При стабільному середовищі (0–1 бал)`,
+      `При рівні нестабільності 1,5–2 бали`,
+      `При рівні нестабільності 2–3 бали`,
+      `Виключно при банкрутстві підприємства`
+    ],
+    correct: 2,
+    explain: `При нестабільності 1,5–2 бали використовують управління за цілями, а при 2–3 балах — управління на основі передбачення змін; далі зростає роль управління за слабкими сигналами.`
+  },
+  {
+    q: `3. Чому має дорівнювати сума вагових коефіцієнтів (Aᵢ) усіх факторів у таблиці профілю макросередовища підприємства?`,
+    opts: [
+      `0.00 (позитивні й негативні взаємно гасяться)`,
+      `1.00 (або 100%)`,
+      `3.00 (за максимальною шкалою сили впливу)`,
+      `Кількості аналізованих груп PESTEL (6.00)`
+    ],
+    correct: 1,
+    explain: `Вагові коефіцієнти показують частку важливості кожного фактора в сукупному профілі, тому їхня сума завжди дорівнює 1.00 (100%).`
+  },
+  {
+    q: `4. Експерти оцінили ризик зростання цін на сировину так: вага A = 0.20, сила впливу B = 3, напрямок C = –1. Якою буде зважена оцінка D?`,
+    opts: [
+      `+0.60`,
+      `–0.60`,
+      `–0.20`,
+      `+3.20`
+    ],
+    correct: 1,
+    explain: `Формула зваженої оцінки: D = A × B × C = 0.20 × 3 × (–1) = –0.60. Від’ємний знак означає загрозу.`
+  },
+  {
+    q: `5. Відповідно до моделі М. Портера, яке поєднання бар’єрів створює найгіршу галузеву ситуацію («пастку галузі») з низькими й ризикованими прибутками?`,
+    opts: [
+      `Високі бар’єри входу та низькі бар’єри виходу`,
+      `Високі бар’єри входу та високі бар’єри виходу`,
+      `Низькі бар’єри входу та низькі бар’єри виходу`,
+      `Низькі бар’єри входу та високі бар’єри виходу`
+    ],
+    correct: 3,
+    explain: `Коли вхід легкий, на ринок заходить багато конкурентів, а високі бар’єри виходу не дають збитковим гравцям залишити галузь.`
+  },
+  {
+    q: `6. Що означає поняття «ключові фактори успіху (КФУ)» у галузевому аналізі?`,
+    opts: [
+      `Лише обсяг статутного капіталу компанії на момент реєстрації`,
+      `Дії, конкурентні можливості та результати, які кожна фірма має забезпечити для конкурентоспроможності в галузі`,
+      `Перелік усіх законодавчих актів, що регулюють податкову звітність`,
+      `Показник рівня інфляції в країні за попередній рік`
+    ],
+    correct: 1,
+    explain: `КФУ — це критично важливі чинники (собівартість, якість, сертифікація, логістика тощо), без забезпечення яких неможливо досягти фінансового успіху в конкретній галузі.`
+  },
+  {
+    q: `7. Якщо підприємство слідує стратегії низьких цін для невибагливого масового сегмента, чим для нього є надмірно дороге новітнє обладнання та високооплачуваний штат?`,
+    opts: [
+      `Безумовною силою незалежно від стратегії`,
+      `Зовнішньою можливістю макросередовища`,
+      `Слабкістю (стратегічною невідповідністю, що завищує собівартість)`,
+      `Бар’єром входу для покупців`
+    ],
+    correct: 2,
+    explain: `Сила чи слабкість оцінюються не абстрактно, а у зв’язці з обраною стратегією: зайві витрати руйнують цінову конкурентоспроможність у дешевому сегменті.`
+  },
+  {
+    q: `8. Яке стратегічне поле (квадрант) матриці SWOT описує стратегії подолання внутрішніх недоліків за рахунок сприятливих змін зовнішнього середовища?`,
+    opts: [
+      `SO (СІМ — Сила і Можливості)`,
+      `WO (СЛМ — Слабкість і Можливості)`,
+      `ST (СІЗ — Сила і Загрози)`,
+      `WT (СЛЗ — Слабкість і Загрози)`
+    ],
+    correct: 1,
+    explain: `Квадрант WO (Слабкість і Можливості) формує стратегії внутрішнього розвитку, використовуючи ринкові шанси для усунення власних прогалин.`
+  }
+];
+
+// === APPLICATION STATE ===
+let appState = {
+  doneQuestions: { q1: false, q2: false, q3: false, q4: false },
+  selectedEnvLayer: `internal`,
+  task1Selections: {},
+  pestPreset: `base`,
+  pestFactors: JSON.parse(JSON.stringify(PEST_PRESETS.base)),
+  porterPreset: `packaging`,
+  porterForces: JSON.parse(JSON.stringify(PORTER_PRESETS.packaging)),
+  selectedBarrier: `hl`,
+  internalSpheres: JSON.parse(JSON.stringify(INTERNAL_SPHERES)),
+  selectedSwotQuad: `SO`,
+  customSwotStrategies: [],
+  quizAnswers: {}
+};
+
+let pestChartInstance = null;
+let porterChartInstance = null;
+
+function getCssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Graceful no-op outside sandbox host
+  }
+}
+
+// === QUESTION 1 HANDLERS ===
+function selectEnvLayer(layerKey) {
+  appState.selectedEnvLayer = layerKey;
+  const keys = [`internal`, `operational`, `industry`, `macro`];
+  keys.forEach((k) => {
+    const ring = document.getElementById(`ring-` + k);
+    const btn = document.getElementById(`env-btn-` + k);
+    if (ring) ring.classList.toggle(`is-selected`, k === layerKey);
+    if (btn) btn.classList.toggle(`is-selected`, k === layerKey);
+  });
+  const data = ENV_LAYERS[layerKey];
+  const box = document.getElementById(`env-inspector`);
+  if (!box || !data) return;
+  box.innerHTML = `
+    <div class="tag" style="margin-bottom:0.5rem;">${data.badge}</div>
+    <h3 class="subhead" style="margin-top:0;">${data.title}</h3>
+    <p class="prose" style="font-size:0.95rem;">${data.desc}</p>
+    <div class="figure-label" style="margin-top:0.5rem;">Ключові компоненти:</div>
+    <ul class="prose-list" style="font-size:0.9rem; margin-bottom:0.75rem;">
+      ${data.elements.map((el) => `<li>${el}</li>`).join(``)}
+    </ul>
+    <div class="aside-box" style="margin-top:0.5rem;">
+      <div class="figure-label">Проєкція на ТОВ «АгроТехПак»</div>
+      <div style="font-size:0.875rem; margin-bottom:0.4rem;">${data.caseExample}</div>
+      <div class="figure-label">Інструменти аналізу</div>
+      <div style="font-size:0.85rem; color:var(--on-surface-variant);">${data.tools}</div>
+    </div>
+  `;
+  persistState();
+}
+
+function renderTask1() {
+  const container = document.getElementById(`task1-list`);
+  if (!container) return;
+  container.innerHTML = TASK1_ITEMS.map((item, idx) => {
+    const curVal = appState.task1Selections[item.id] || ``;
+    return `
+      <div class="figure-card-compact" style="display:grid; grid-template-columns: minmax(0, 1.4fr) minmax(190px, 0.7fr); gap:0.75rem; align-items:end;">
+        <div>
+          <span class="index-num">0${idx + 1}</span>
+          <div style="font-size:0.9375rem; margin-top:0.15rem;">${item.text}</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-${item.id}">Рівень середовища</label>
+          <select id="sel-${item.id}" class="select-control" onchange="setTask1Choice('${item.id}', this.value)">
+            <option value="" ${curVal === `` ? `selected` : ``}>— Оберіть рівень —</option>
+            <option value="internal" ${curVal === `internal` ? `selected` : ``}>1. Внутрішнє (кероване)</option>
+            <option value="operational" ${curVal === `operational` ? `selected` : ``}>2. Операційне (прямий вплив)</option>
+            <option value="industry" ${curVal === `industry` ? `selected` : ``}>3. Галузеве (мікросередовище)</option>
+            <option value="macro" ${curVal === `macro` ? `selected` : ``}>4. Загальне (макросередовище)</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }).join(``);
+}
+
+function setTask1Choice(id, val) {
+  appState.task1Selections[id] = val;
+  persistState();
+}
+
+function checkTask1() {
+  const fb = document.getElementById(`task1-feedback`);
+  if (!fb) return;
+  let score = 0;
+  let unanswered = 0;
+  const details = TASK1_ITEMS.map((item, idx) => {
+    const picked = appState.task1Selections[item.id];
+    if (!picked) {
+      unanswered++;
+      return `<li><strong>0${idx + 1}:</strong> не обрано варіант.</li>`;
+    }
+    const ok = picked === item.answer;
+    if (ok) score++;
+    return `<li><strong>0${idx + 1} (${ok ? `Вірно` : `Потребує уточнення`}):</strong> ${item.explain}</li>`;
+  }).join(``);
+  const cls = score === TASK1_ITEMS.length ? `is-ok` : (unanswered > 0 ? `` : `is-err`);
+  fb.innerHTML = `
+    <div class="feedback-banner ${cls}">
+      <strong>Результат класифікації: ${score} з ${TASK1_ITEMS.length}.</strong>
+      <ul style="margin:0.4rem 0 0 0; padding-left:1.2rem; font-size:0.875rem;">${details}</ul>
+    </div>
+  `;
+}
+
+function resetTask1() {
+  appState.task1Selections = {};
+  renderTask1();
+  const fb = document.getElementById(`task1-feedback`);
+  if (fb) fb.innerHTML = ``;
+  persistState();
+}
+
+// === QUESTION 2: PESTEL CALCULATOR & CHART ===
+function applyPestPreset(presetKey) {
+  appState.pestPreset = presetKey;
+  appState.pestFactors = JSON.parse(JSON.stringify(PEST_PRESETS[presetKey] || PEST_PRESETS.base));
+  [`base`, `opt`, `stress`].forEach((k) => {
+    const mapKey = k === `opt` ? `optimistic` : k;
+    const btn = document.getElementById(`pest-preset-` + k);
+    if (btn) btn.classList.toggle(`is-selected`, mapKey === presetKey);
+  });
+  renderPestTable();
+  updatePestCalculations();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function renderPestTable() {
+  const tbody = document.getElementById(`pest-tbody`);
+  if (!tbody) return;
+  tbody.innerHTML = appState.pestFactors.map((f, idx) => {
+    const d = (f.weight * f.strength * f.dir).toFixed(2);
+    const dNum = parseFloat(d);
+    const tagCls = dNum > 0 ? `tag-positive` : (dNum < 0 ? `tag-negative` : `tag-neutral`);
+    return `
+      <tr>
+        <td><span class="tag">${f.cat}</span></td>
+        <td>${f.name}</td>
+        <td>
+          <input type="number" class="input-control" style="min-height:36px; width:82px; padding:0.25rem 0.45rem;"
+            step="0.01" min="0" max="1" aria-label="Вага для ${f.name}"
+            value="${f.weight.toFixed(2)}" onchange="updatePestRow(${idx}, 'weight', this.value)">
+        </td>
+        <td>
+          <select class="select-control" style="min-height:36px; padding:0.25rem 1.5rem 0.25rem 0.45rem;"
+            aria-label="Сила впливу для ${f.name}" onchange="updatePestRow(${idx}, 'strength', this.value)">
+            <option value="0" ${f.strength === 0 ? `selected` : ``}>0 — немає</option>
+            <option value="1" ${f.strength === 1 ? `selected` : ``}>1 — слабкий</option>
+            <option value="2" ${f.strength === 2 ? `selected` : ``}>2 — помірний</option>
+            <option value="3" ${f.strength === 3 ? `selected` : ``}>3 — сильний</option>
+          </select>
+        </td>
+        <td>
+          <select class="select-control" style="min-height:36px; padding:0.25rem 1.5rem 0.25rem 0.45rem;"
+            aria-label="Напрямок впливу для ${f.name}" onchange="updatePestRow(${idx}, 'dir', this.value)">
+            <option value="1" ${f.dir === 1 ? `selected` : ``}>+1 (Можливість)</option>
+            <option value="-1" ${f.dir === -1 ? `selected` : ``}>–1 (Загроза)</option>
+          </select>
+        </td>
+        <td class="num-col"><span class="tag ${tagCls}" id="pest-d-${idx}">${dNum > 0 ? `+` + d : d}</span></td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+function updatePestRow(idx, field, val) {
+  const f = appState.pestFactors[idx];
+  if (!f) return;
+  if (field === `weight`) {
+    const parsed = Math.max(0, Math.min(1, parseFloat(val) || 0));
+    f.weight = parsed;
+  } else if (field === `strength`) {
+    f.strength = parseInt(val, 10) || 0;
+  } else if (field === `dir`) {
+    f.dir = parseInt(val, 10) >= 0 ? 1 : -1;
+  }
+  const d = (f.weight * f.strength * f.dir).toFixed(2);
+  const dNum = parseFloat(d);
+  const badge = document.getElementById(`pest-d-` + idx);
+  if (badge) {
+    badge.textContent = dNum > 0 ? `+` + d : d;
+    badge.className = `tag ` + (dNum > 0 ? `tag-positive` : (dNum < 0 ? `tag-negative` : `tag-neutral`));
+  }
+  updatePestCalculations();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function normalizePestWeights() {
+  const sum = appState.pestFactors.reduce((acc, f) => acc + f.weight, 0);
+  if (sum <= 0) return;
+  appState.pestFactors.forEach((f) => {
+    f.weight = Number((f.weight / sum).toFixed(2));
+  });
+  const newSum = appState.pestFactors.reduce((acc, f) => acc + f.weight, 0);
+  if (appState.pestFactors.length > 0) {
+    appState.pestFactors[0].weight = Number((appState.pestFactors[0].weight + (1 - newSum)).toFixed(2));
+  }
+  renderPestTable();
+  updatePestCalculations();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function addCustomPestFactor() {
+  const catEl = document.getElementById(`new-pest-cat`);
+  const nameEl = document.getElementById(`new-pest-name`);
+  const weightEl = document.getElementById(`new-pest-weight`);
+  const msgEl = document.getElementById(`pest-add-msg`);
+  if (!catEl || !nameEl || !weightEl || !msgEl) return;
+
+  const cleanName = nameEl.value.trim();
+  const w = parseFloat(weightEl.value);
+  if (cleanName.length < 4) {
+    msgEl.innerHTML = `<span style="color:var(--error);">Введіть змістовну назву макрофактора (від 4 символів).</span>`;
+    return;
+  }
+  if (isNaN(w) || w <= 0 || w > 0.5) {
+    msgEl.innerHTML = `<span style="color:var(--error);">Вага фактора має бути у межах від 0.01 до 0.50.</span>`;
+    return;
+  }
+  appState.pestFactors.push({
+    id: `custom_` + Date.now(),
+    cat: catEl.value,
+    name: cleanName,
+    weight: w,
+    strength: 2,
+    dir: -1
+  });
+  nameEl.value = ``;
+  msgEl.innerHTML = `<span style="color:var(--positive);">Фактор додано. Рекомендуємо натиснути «Нормувати до 1.00».</span>`;
+  renderPestTable();
+  updatePestCalculations();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function updatePestCalculations() {
+  let pos = 0;
+  let neg = 0;
+  let wSum = 0;
+  appState.pestFactors.forEach((f) => {
+    wSum += f.weight;
+    const d = f.weight * f.strength * f.dir;
+    if (d > 0) pos += d;
+    if (d < 0) neg += d;
+  });
+  const net = pos + neg;
+
+  const elPos = document.getElementById(`pest-kpi-pos`);
+  const elNeg = document.getElementById(`pest-kpi-neg`);
+  const elNet = document.getElementById(`pest-kpi-net`);
+  const elW = document.getElementById(`pest-kpi-weight`);
+  const railNet = document.getElementById(`rail-pest-net`);
+
+  if (elPos) elPos.textContent = `+` + pos.toFixed(2);
+  if (elNeg) elNeg.textContent = neg.toFixed(2);
+  if (elNet) {
+    elNet.textContent = (net > 0 ? `+` : ``) + net.toFixed(2);
+    elNet.style.color = net >= 0 ? `var(--positive)` : `var(--error)`;
+  }
+  if (elW) {
+    elW.textContent = wSum.toFixed(2);
+    elW.style.color = Math.abs(wSum - 1) <= 0.02 ? `var(--on-surface)` : `var(--error)`;
+  }
+  if (railNet) railNet.textContent = (net > 0 ? `+` : ``) + net.toFixed(2);
+
+  renderPestChart();
+}
+
+function renderPestChart() {
+  const canvas = document.getElementById(`pestelChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+  const labels = appState.pestFactors.map((f) => `[${f.cat}] ` + (f.name.length > 38 ? f.name.slice(0, 38) + `…` : f.name));
+  const values = appState.pestFactors.map((f) => Number((f.weight * f.strength * f.dir).toFixed(3)));
+  const posColor = getCssVar(`--data-3`);
+  const negColor = getCssVar(`--data-4`);
+  const colors = values.map((v) => v >= 0 ? posColor : negColor);
+
+  if (pestChartInstance) {
+    pestChartInstance.data.labels = labels;
+    pestChartInstance.data.datasets[0].data = values;
+    pestChartInstance.data.datasets[0].backgroundColor = colors;
+    pestChartInstance.update();
+    return;
+  }
+
+  pestChartInstance = new Chart(canvas.getContext(`2d`), {
+    type: `bar`,
+    data: {
+      labels: labels,
+      datasets: [{
+        label: `Зважена оцінка Dᵢ`,
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 3
+      }]
+    },
+    options: {
+      indexAxis: `y`,
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: {
+          min: -0.7,
+          max: 0.7,
+          grid: { color: getCssVar(`--outline-variant`) }
+        },
+        y: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+function checkTask2() {
+  const inp = document.getElementById(`task2-input`);
+  const fb = document.getElementById(`task2-feedback`);
+  if (!inp || !fb) return;
+  const val = parseFloat(inp.value);
+  if (isNaN(val)) {
+    fb.innerHTML = `<div class="feedback-banner is-err">Введіть числове значення (наприклад, -0.42).</div>`;
+    return;
+  }
+  if (Math.abs(val - (-0.42)) < 0.005) {
+    fb.innerHTML = `<div class="feedback-banner is-ok"><strong>Правильно!</strong> <em>D</em> = 0.14 &times; 3 &times; (–1) = –0.42. Це суттєва макроекономічна загроза, яка потребує пріоритетного врахування у фінансовій стратегії.</div>`;
+  } else {
+    fb.innerHTML = `<div class="feedback-banner is-err">Перевірте розрахунок: помножте вагу 0.14 на силу 3 та напрямок (–1). Правильна відповідь: <strong>–0.42</strong>.</div>`;
+  }
+}
+
+// === QUESTION 3: PORTER'S 5 FORCES & BARRIERS ===
+function applyPorterPreset(presetKey) {
+  appState.porterPreset = presetKey;
+  appState.porterForces = JSON.parse(JSON.stringify(PORTER_PRESETS[presetKey] || PORTER_PRESETS.packaging));
+  renderPorterControls();
+  updatePorterMetrics();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function renderPorterControls() {
+  const wrap = document.getElementById(`porter-controls`);
+  if (!wrap) return;
+  wrap.innerHTML = appState.porterForces.map((force, idx) => `
+    <div style="border-bottom: 1px solid var(--outline-variant); padding-bottom: 0.75rem;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
+        <label for="porter-range-${idx}" style="font-weight:600; font-size:0.9375rem;">${force.name}</label>
+        <span class="tag" id="porter-badge-${idx}">${force.score} / 5</span>
+      </div>
+      <div style="font-size:0.84rem; color:var(--on-surface-variant); margin: 0.25rem 0 0.4rem 0;">${force.note}</div>
+      <div class="range-row">
+        <input id="porter-range-${idx}" type="range" min="1" max="5" step="1" value="${force.score}"
+          oninput="syncPorterFromSlider(${idx}, this.value)">
+        <input id="porter-num-${idx}" type="number" class="input-control" style="min-height:36px; padding:0.2rem 0.4rem;"
+          min="1" max="5" step="1" aria-label="Бал для ${force.name}" value="${force.score}"
+          oninput="syncPorterFromNumber(${idx}, this.value)">
+      </div>
+    </div>
+  `).join(``);
+}
+
+function syncPorterFromSlider(idx, val) {
+  const v = Math.max(1, Math.min(5, parseInt(val, 10) || 1));
+  appState.porterForces[idx].score = v;
+  const numEl = document.getElementById(`porter-num-` + idx);
+  if (numEl) numEl.value = v;
+  const badge = document.getElementById(`porter-badge-` + idx);
+  if (badge) badge.textContent = v + ` / 5`;
+  updatePorterMetrics();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function syncPorterFromNumber(idx, val) {
+  const v = Math.max(1, Math.min(5, parseInt(val, 10) || 1));
+  appState.porterForces[idx].score = v;
+  const rangeEl = document.getElementById(`porter-range-` + idx);
+  if (rangeEl) rangeEl.value = v;
+  const badge = document.getElementById(`porter-badge-` + idx);
+  if (badge) badge.textContent = v + ` / 5`;
+  updatePorterMetrics();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function updatePorterMetrics() {
+  const sum = appState.porterForces.reduce((acc, f) => acc + f.score, 0);
+  const avg = sum / appState.porterForces.length;
+  let maxForce = appState.porterForces[0];
+  appState.porterForces.forEach((f) => {
+    if (f.score > maxForce.score) maxForce = f;
+  });
+
+  const avgEl = document.getElementById(`porter-avg`);
+  const attrEl = document.getElementById(`porter-attractiveness`);
+  const domEl = document.getElementById(`porter-dominant`);
+  const railAvg = document.getElementById(`rail-porter-avg`);
+
+  if (avgEl) avgEl.textContent = avg.toFixed(1) + ` / 5`;
+  if (railAvg) railAvg.textContent = avg.toFixed(1) + ` / 5`;
+
+  if (attrEl) {
+    if (avg >= 3.6) {
+      attrEl.textContent = `Низька (високий тиск)`;
+      attrEl.style.color = `var(--error)`;
+    } else if (avg >= 2.6) {
+      attrEl.textContent = `Помірна (контрольована)`;
+      attrEl.style.color = `var(--secondary)`;
+    } else {
+      attrEl.textContent = `Висока (сприятлива)`;
+      attrEl.style.color = `var(--positive)`;
+    }
+  }
+  if (domEl && maxForce) {
+    domEl.innerHTML = `<strong>Домінуюча сила (${maxForce.score}/5):</strong> ${maxForce.name.replace(/^\d+\.\s*/, ``)}. Саме вона вимагає першочергової стратегічної відповіді.`;
+  }
+
+  renderPorterChart();
+}
+
+function renderPorterChart() {
+  const canvas = document.getElementById(`porterChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+  const labels = [`Суперництво`, `Нові гравці`, `Замінники`, `Постачальники`, `Покупці`];
+  const values = appState.porterForces.map((f) => f.score);
+
+  if (porterChartInstance) {
+    porterChartInstance.data.datasets[0].data = values;
+    porterChartInstance.update();
+    return;
+  }
+
+  porterChartInstance = new Chart(canvas.getContext(`2d`), {
+    type: `radar`,
+    data: {
+      labels: labels,
+      datasets: [{
+        label: `Сила конкурентного тиску`,
+        data: values,
+        borderColor: getCssVar(`--data-1`),
+        backgroundColor: getCssVar(`--surface-container-high`),
+        borderWidth: 2,
+        pointBackgroundColor: getCssVar(`--data-2`),
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        r: {
+          min: 0,
+          max: 5,
+          ticks: { stepSize: 1 },
+          grid: { color: getCssVar(`--outline-variant`) },
+          angleLines: { color: getCssVar(`--outline-variant`) }
+        }
+      }
+    }
+  });
+}
+
+function selectBarrierCell(key) {
+  appState.selectedBarrier = key;
+  [`hl`, `hh`, `ll`, `lh`].forEach((k) => {
+    const cell = document.getElementById(`bar-cell-` + k);
+    if (cell) cell.classList.toggle(`is-active`, k === key);
+  });
+  const detail = document.getElementById(`barrier-detail`);
+  const d = BARRIER_CELLS[key];
+  if (detail && d) {
+    detail.innerHTML = `
+      <div class="tag" style="margin-bottom:0.5rem;">${d.status}</div>
+      <h4 class="subhead" style="margin-top:0;">${d.title}</h4>
+      <p class="prose" style="margin-bottom:0;">${d.text}</p>
+    `;
+  }
+  persistState();
+}
+
+function checkDilemma3(choice) {
+  const fb = document.getElementById(`dilemma3-feedback`);
+  if (!fb) return;
+  if (choice === `weakness`) {
+    fb.innerHTML = `<div class="feedback-banner is-ok"><strong>Точний стратегічний діагноз!</strong> Згідно з підходом К. В. Смірнової, ресурси оцінюються в контексті обраної стратегії. Дороге обладнання та високооплачуваний персонал породжують високі постійні витрати та амортизацію, що позбавляє фірму можливості ефективно тримати найнижчу ціну. Отже, для цієї стратегії це — <strong>слабкість</strong>.</div>`;
+  } else {
+    fb.innerHTML = `<div class="feedback-banner is-err">Подумайте над економікою сегмента: якщо клієнтам потрібна лише низька ціна, утримання дорогого обладнання й високооплачуваного персоналу завищує собівартість і шкодить конкурентоспроможності. Правильна відповідь — <strong>Б (слабкість у межах обраної стратегії)</strong>.</div>`;
+  }
+}
+
+// === QUESTION 4: INTERNAL DIAGNOSTICS & SWOT ===
+function renderInternalSliders() {
+  const wrap = document.getElementById(`internal-sliders`);
+  if (!wrap) return;
+  wrap.innerHTML = appState.internalSpheres.map((s, idx) => `
+    <div class="figure-card-compact" style="display:grid; grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.7fr) minmax(140px, 0.5fr); gap:0.75rem; align-items:end;">
+      <div>
+        <div style="font-weight:600; font-size:0.9375rem;">${s.name}</div>
+        <div style="margin-top:0.25rem;">
+          <span class="tag ${s.p >= 3.5 ? `tag-positive` : `tag-negative`}" id="int-badge-${idx}">
+            ${s.p >= 3.5 ? `Сильна сторона (S)` : `Слабка сторона (W)`}
+          </span>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="int-p-${idx}">Рівень розвитку pᵢ: <span id="int-pval-${idx}">${s.p.toFixed(1)}</span></label>
+        <input id="int-p-${idx}" type="range" min="1" max="5" step="0.1" value="${s.p}"
+          oninput="updateInternalSphere(${idx}, 'p', this.value)">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="int-c-${idx}">Вплив на стратегію cᵢ (1–5)</label>
+        <select id="int-c-${idx}" class="select-control" style="min-height:38px;" onchange="updateInternalSphere(${idx}, 'c', this.value)">
+          ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${s.c === n ? `selected` : ``}>${n} бал${n === 1 ? `` : (n < 5 ? `и` : `ів`)}</option>`).join(``)}
+        </select>
+      </div>
+    </div>
+  `).join(``);
+  updateInternalSppScore();
+}
+
+function updateInternalSphere(idx, field, val) {
+  const s = appState.internalSpheres[idx];
+  if (!s) return;
+  if (field === `p`) {
+    s.p = parseFloat(val) || 3;
+    const lbl = document.getElementById(`int-pval-` + idx);
+    if (lbl) lbl.textContent = s.p.toFixed(1);
+    const badge = document.getElementById(`int-badge-` + idx);
+    if (badge) {
+      badge.textContent = s.p >= 3.5 ? `Сильна сторона (S)` : `Слабка сторона (W)`;
+      badge.className = `tag ` + (s.p >= 3.5 ? `tag-positive` : `tag-negative`);
+    }
+  } else {
+    s.c = parseInt(val, 10) || 3;
+  }
+  updateInternalSppScore();
+  syncSwotFromAnalysis();
+  persistState();
+}
+
+function updateInternalSppScore() {
+  let num = 0;
+  let den = 0;
+  appState.internalSpheres.forEach((s) => {
+    num += s.p * s.c;
+    den += s.c;
+  });
+  const score = den > 0 ? num / den : 0;
+  const el = document.getElementById(`internal-spp-score`);
+  const rail = document.getElementById(`rail-spp-score`);
+  if (el) el.textContent = score.toFixed(2) + ` / 5.00`;
+  if (rail) rail.textContent = score.toFixed(2) + ` / 5`;
+}
+
+function getSwotLists() {
+  const strengths = appState.internalSpheres.filter((s) => s.p >= 3.5).map((s, i) => ({ code: `S` + (i + 1), text: s.name }));
+  const weaknesses = appState.internalSpheres.filter((s) => s.p < 3.5).map((s, i) => ({ code: `W` + (i + 1), text: s.name }));
+  if (strengths.length === 0) strengths.push({ code: `S1`, text: `Сертифікація виробництва та досвід команди (базова компетенція)` });
+  if (weaknesses.length === 0) weaknesses.push({ code: `W1`, text: `Залежність собівартості від цін на електроенергію` });
+
+  const sortedOpps = appState.pestFactors.filter((f) => f.dir === 1 && f.strength > 0)
+    .sort((a, b) => (b.weight * b.strength) - (a.weight * a.strength)).slice(0, 3)
+    .map((f, i) => ({ code: `O` + (i + 1), text: `${f.name} (D = +${(f.weight * f.strength).toFixed(2)})` }));
+
+  const sortedThreats = appState.pestFactors.filter((f) => f.dir === -1 && f.strength > 0)
+    .sort((a, b) => (b.weight * b.strength) - (a.weight * a.strength)).slice(0, 2)
+    .map((f, i) => ({ code: `T` + (i + 1), text: `${f.name} (D = –${(f.weight * f.strength).toFixed(2)})` }));
+
+  const topPorter = [...appState.porterForces].sort((a, b) => b.score - a.score)[0];
+  if (topPorter) {
+    sortedThreats.push({ code: `T` + (sortedThreats.length + 1), text: `Галузевий тиск: ${topPorter.name.replace(/^\d+\.\s*/, ``)} (${topPorter.score}/5)` });
+  }
+
+  return { strengths, weaknesses, opps: sortedOpps, threats: sortedThreats };
+}
+
+function syncSwotFromAnalysis() {
+  const lists = getSwotLists();
+  const fillUl = (id, arr) => {
+    const ul = document.getElementById(id);
+    if (ul) ul.innerHTML = arr.map((x) => `<li><strong>${x.code}:</strong> ${x.text}</li>`).join(``);
+  };
+  fillUl(`swot-list-s`, lists.strengths);
+  fillUl(`swot-list-w`, lists.weaknesses);
+  fillUl(`swot-list-o`, lists.opps);
+  fillUl(`swot-list-t`, lists.threats);
+
+  const intSel = document.getElementById(`swot-pick-int`);
+  const extSel = document.getElementById(`swot-pick-ext`);
+  if (intSel) {
+    intSel.innerHTML = [
+      ...lists.strengths.map((s) => `<option value="${s.code}">${s.code} (Сила): ${s.text.slice(0, 48)}…</option>`),
+      ...lists.weaknesses.map((w) => `<option value="${w.code}">${w.code} (Слабкість): ${w.text.slice(0, 48)}…</option>`)
+    ].join(``);
+  }
+  if (extSel) {
+    extSel.innerHTML = [
+      ...lists.opps.map((o) => `<option value="${o.code}">${o.code} (Можливість): ${o.text.slice(0, 48)}…</option>`),
+      ...lists.threats.map((t) => `<option value="${t.code}">${t.code} (Загроза): ${t.text.slice(0, 48)}…</option>`)
+    ].join(``);
+  }
+  updateSwotBuilderPreview();
+}
+
+function selectSwotQuadrant(quad) {
+  appState.selectedSwotQuad = quad;
+  [`so`, `wo`, `st`, `wt`].forEach((q) => {
+    const el = document.getElementById(`swot-q-` + q);
+    if (el) el.classList.toggle(`is-active`, q.toUpperCase() === quad);
+  });
+  const panel = document.getElementById(`swot-detail-panel`);
+  const data = SWOT_QUADRANTS[quad];
+  if (panel && data) {
+    panel.innerHTML = `
+      <div class="figure-label">Рекомендований вектор дій</div>
+      <h4 class="subhead" style="margin-top:0;">${data.title}</h4>
+      <p class="prose" style="margin-bottom:0.5rem;">${data.summary}</p>
+      <ul class="prose-list" style="margin-bottom:0;">
+        ${data.actions.map((a) => `<li>${a}</li>`).join(``)}
+      </ul>
+    `;
+  }
+  persistState();
+}
+
+function updateSwotBuilderPreview() {
+  const intSel = document.getElementById(`swot-pick-int`);
+  const extSel = document.getElementById(`swot-pick-ext`);
+  const quadInp = document.getElementById(`swot-pick-quad`);
+  if (!intSel || !extSel || !quadInp) return;
+  const iv = intSel.value.startsWith(`S`) ? `S` : `W`;
+  const ev = extSel.value.startsWith(`O`) ? `O` : `T`;
+  const mapNames = { SO: `SO (СІМ)`, WO: `WO (СЛМ)`, ST: `ST (СІЗ)`, WT: `WT (СЛЗ)` };
+  quadInp.value = mapNames[iv + ev] || `SO (СІМ)`;
+}
+
+function saveCustomSwotStrategy() {
+  const intSel = document.getElementById(`swot-pick-int`);
+  const extSel = document.getElementById(`swot-pick-ext`);
+  const quadInp = document.getElementById(`swot-pick-quad`);
+  const actInp = document.getElementById(`swot-custom-action`);
+  if (!intSel || !extSel || !quadInp || !actInp) return;
+  const text = actInp.value.trim();
+  if (text.length < 8) return;
+  appState.customSwotStrategies.push({
+    pair: `${intSel.value} + ${extSel.value}`,
+    quad: quadInp.value,
+    text: text
+  });
+  actInp.value = ``;
+  renderCustomSwotList();
+  persistState();
+}
+
+function renderCustomSwotList() {
+  const wrap = document.getElementById(`swot-custom-list`);
+  if (!wrap) return;
+  if (appState.customSwotStrategies.length === 0) {
+    wrap.innerHTML = `<div style="font-size:0.875rem; color:var(--on-surface-variant);">Додайте власне парне рішення, щоб сформувати портфель стратегій для звіту.</div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="figure-label" style="margin-top:0.5rem;">Ваш портфель стратегічних заходів:</div>` +
+    `<ul class="prose-list" style="margin-bottom:0;">` +
+    appState.customSwotStrategies.map((item) => `<li><span class="tag">${item.quad} · ${item.pair}</span> ${item.text}</li>`).join(``) +
+    `</ul>`;
+}
+
+function exportLectureReport() {
+  const pestNet = document.getElementById(`pest-kpi-net`)?.textContent || `0.00`;
+  const porterAvg = document.getElementById(`porter-avg`)?.textContent || `3.2 / 5`;
+  const sppScore = document.getElementById(`internal-spp-score`)?.textContent || `3.46 / 5.00`;
+  const lines = [
+    `АНАЛІТИЧНИЙ ЗВІТ ЗА ЛЕКЦІЄЮ 2.2 (ТОВ «АгроТехПак»)`,
+    `========================================================`,
+    `1. Інтегральний баланс макросередовища (PESTEL): ${pestNet}`,
+    `2. Середній конкурентний тиск (5 сил Портера): ${porterAvg}`,
+    `3. Індекс стратегічного потенціалу (СПП): ${sppScore}`,
+    ``,
+    `ПОРТФЕЛЬ ПАРНИХ SWOT-СТРАТЕГІЙ СТУДЕНТА:`,
+    ...(appState.customSwotStrategies.length > 0
+      ? appState.customSwotStrategies.map((s, i) => `${i + 1}. [${s.quad} | ${s.pair}] ${s.text}`)
+      : [`(Користувацьких записів не додано — використано базові рекомендації кейсу)`])
+  ].join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: lines,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `Agrotechpak_SWOT_Report.txt`
+    });
+  }
+}
+
+// === QUIZ & PROGRESS ===
+function renderQuiz() {
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+  container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+    const picked = appState.quizAnswers[qIdx];
+    const hasAnswered = picked !== undefined;
+    return `
+      <div class="quiz-card">
+        <div style="font-weight:600; font-size:1rem;">${item.q}</div>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oIdx) => {
+            let cls = `quiz-option`;
+            if (hasAnswered) {
+              if (oIdx === item.correct) cls += ` is-correct`;
+              else if (oIdx === picked) cls += ` is-wrong`;
+            }
+            return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})"><span class="index-num">${String.fromCharCode(65 + oIdx)}</span><span>${opt}</span></button>`;
+          }).join(``)}
+        </div>
+        ${hasAnswered ? `<div class="feedback-banner ${picked === item.correct ? `is-ok` : `is-err`}">${item.explain}</div>` : ``}
+      </div>
+    `;
+  }).join(``);
+  updateQuizScore();
+}
+
+function answerQuiz(qIdx, oIdx) {
+  appState.quizAnswers[qIdx] = oIdx;
+  renderQuiz();
+  persistState();
+}
+
+function updateQuizScore() {
+  let correctCount = 0;
+  QUIZ_QUESTIONS.forEach((q, idx) => {
+    if (appState.quizAnswers[idx] === q.correct) correctCount++;
+  });
+  const b1 = document.getElementById(`quiz-score-badge`);
+  const b2 = document.getElementById(`rail-quiz-score`);
+  if (b1) b1.textContent = `Результат: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+  if (b2) b2.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+}
+
+function toggleQuestionDone(qKey) {
+  appState.doneQuestions[qKey] = !appState.doneQuestions[qKey];
+  updateProgressUI();
+  persistState();
+}
+
+function updateProgressUI() {
+  const keys = [`q1`, `q2`, `q3`, `q4`];
+  let doneCount = 0;
+  keys.forEach((k) => {
+    const isDone = !!appState.doneQuestions[k];
+    if (isDone) doneCount++;
+    const btn = document.getElementById(`mark-` + k);
+    if (btn) {
+      btn.classList.toggle(`is-selected`, isDone);
+      btn.textContent = isDone ? `Опрацьовано` : `Позначити як опрацьоване`;
+    }
+  });
+  const pct = Math.round((doneCount / keys.length) * 100);
+  const badge = document.getElementById(`header-progress-badge`);
+  const bar = document.getElementById(`rail-progress-bar`);
+  const txt = document.getElementById(`rail-progress-text`);
+  if (badge) badge.textContent = `Опрацьовано: ${doneCount} / 4 питань`;
+  if (bar) bar.style.width = pct + `%`;
+  if (txt) txt.textContent = pct + `%`;
+}
+
+function handleResetAll(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Підтвердіть: натисніть ще раз для скидання`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Скинути прогрес лекції та тесту`;
+  appState = {
+    doneQuestions: { q1: false, q2: false, q3: false, q4: false },
+    selectedEnvLayer: `internal`,
+    task1Selections: {},
+    pestPreset: `base`,
+    pestFactors: JSON.parse(JSON.stringify(PEST_PRESETS.base)),
+    porterPreset: `packaging`,
+    porterForces: JSON.parse(JSON.stringify(PORTER_PRESETS.packaging)),
+    selectedBarrier: `hl`,
+    internalSpheres: JSON.parse(JSON.stringify(INTERNAL_SPHERES)),
+    selectedSwotQuad: `SO`,
+    customSwotStrategies: [],
+    quizAnswers: {}
+  };
+  hydrateAllUI();
+  persistState();
+}
+
+function hydrateAllUI() {
+  updateProgressUI();
+  selectEnvLayer(appState.selectedEnvLayer || `internal`);
+  renderTask1();
+  renderPestTable();
+  updatePestCalculations();
+  const pSel = document.getElementById(`porter-industry-select`);
+  if (pSel) pSel.value = appState.porterPreset || `packaging`;
+  renderPorterControls();
+  updatePorterMetrics();
+  selectBarrierCell(appState.selectedBarrier || `hl`);
+  renderInternalSliders();
+  syncSwotFromAnalysis();
+  selectSwotQuadrant(appState.selectedSwotQuad || `SO`);
+  renderCustomSwotList();
+  renderQuiz();
+}
+
+// === SCROLL REVEAL & ACTIVE RAIL OBSERVER ===
+function setupObservers() {
+  if (`IntersectionObserver` in window) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add(`is-visible`);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(`.reveal`).forEach((el) => revealObs.observe(el));
+
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute(`id`);
+          document.querySelectorAll(`.rail-link`).forEach((lnk) => {
+            lnk.classList.toggle(`is-active`, lnk.dataset.sec === id);
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+    [`sec-q1`, `sec-q2`, `sec-q3`, `sec-q4`, `sec-quiz`].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) navObs.observe(el);
+    });
+  } else {
+    document.querySelectorAll(`.reveal`).forEach((el) => el.classList.add(`is-visible`));
+  }
+}
+
+// === INITIALIZATION ===
+document.addEventListener(`DOMContentLoaded`, async () => {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = { ...appState, ...saved };
+      }
+    }
+  } catch (e) {
+    // Fallback to initial state
+  }
+
+  hydrateAllUI();
+  setupObservers();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+</script>
+</body>
+</html>
